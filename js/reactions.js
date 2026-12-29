@@ -30,7 +30,6 @@ const flavourMarks={
   'Лимонад':'🍋 🌿 🍐 🌲 🍓 🫚 🍬 🍨 🔴 🍃 🥤',
   'Сок':'🍎 🍊 🍒 🍍 🥭 🍅',
   'Вода':'💧 🫧 🌊',
-  'Кофе':'☕ ☁️ 🥛 🤎 🪶 🍦 🐄 🌙',
   'Чай':'🍂 🍃 🍊 🌼 🥛 🌿 🌱 🫐 ☀️ 🍋'
 };
 const paths=['bloom','spin','rise','fan','sway','pair','bubbles','orbit'];

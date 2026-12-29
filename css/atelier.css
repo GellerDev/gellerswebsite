@@ -30,7 +30,7 @@
 #pieces button.off:before{background:linear-gradient(135deg,transparent 46%,#b7a28b 48% 52%,transparent 54%)}
 #pieces [aria-pressed=true]{border-color:var(--wine);color:var(--wine);background:#f4e7de}
 #pieces button:hover{border-color:var(--wine)}
-.shade{display:flex;align-items:center;justify-content:space-between;margin:21px 0 10px;min-height:34px;gap:8px}
+.shade{display:flex;align-items:center;justify-content:space-between;margin:21px 0 10px;min-height:clamp(38px,3.4vw,54px);gap:8px}
 #choice{font:500 clamp(17px,1.5vw,24px)/1.1 var(--serif)}
 #optional{color:var(--wine);font-size:13px;white-space:nowrap;cursor:pointer}
 #wear{accent-color:var(--wine);width:16px;height:16px;vertical-align:middle;margin-right:4px}
@@ -75,6 +75,8 @@
  #back-look{width:31px}
  #next-look{font-size:12px;padding:11px 10px;gap:5px}
  .combo h3{font-size:19px}
+ .combo>div{min-width:0}
+ #next-look,#back-look{flex:none}
  #pieces button{font-size:11px}
 }
 #details .together img{height:106%;transform:translate(-50%,calc(16% + var(--lift,0px)))}

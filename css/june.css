@@ -59,6 +59,8 @@ figure{margin:0}
 #location h2{margin:10px 0 18px}
 #location p:not(.label){font:400 16px/1.65 var(--body);color:var(--ink)}
 #location a{margin-top:27px}
+/* Dynamic sections must not anchor the page to content below the controls. */
+#dresscode,#details,#rsvp,footer{overflow-anchor:none}
 /* RSVP */
 #rsvp{display:grid;grid-template-columns:42% 58%;align-items:start;overflow:clip}
 #rsvp .wrap{width:76%;max-width:690px;margin:0 auto 0 9%;padding-block:clamp(80px,7vw,115px)}
@@ -74,7 +76,7 @@ figure{margin:0}
 #drinks i{font-size:17px;line-height:1.2}
 #form #drinks label span:hover{background:color-mix(in srgb,var(--drink) 30%,#fffaf2)}
 #form #drinks input:checked+span{background:color-mix(in srgb,var(--drink) 53%,#fffbf7);border-color:color-mix(in srgb,var(--drink) 60%,#382321);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--drink) 60%,#382321)}
-#form #drinks input:checked+span:after{content:'✓';font-weight:600}
+#form #drinks input:checked+span:after{content:'✓';position:absolute;right:-2px;top:-5px;width:17px;border-radius:50%;background:var(--wine);color:white;text-align:center;font:600 11px/17px var(--body)}
 .drink-heading{display:flex;align-items:center;gap:12px;margin:18px 0 5px;font:600 14px/1.4 var(--body);color:var(--wine)}
 .drink-heading:after{content:'';height:1px;flex:1;background:var(--line)}
 .drink-choice{display:inline-block;position:relative;margin:4px 5px 4px 0}
@@ -93,8 +95,9 @@ figure{margin:0}
 .drink-list{
   position:absolute;z-index:6;top:calc(100% + 5px);left:0;width:min(256px,85vw);
   padding:6px;background:#fffaf2;border:1px solid var(--line);border-radius:16px;
-  box-shadow:0 12px 32px #3a231d2b;scroll-margin:54px 0 16px;max-height:65svh;overflow:auto;overscroll-behavior:contain;scroll-padding-bottom:58px;
+  box-shadow:0 12px 32px #3a231d2b;max-height:65svh;overflow:auto;overscroll-behavior:contain;scroll-padding-bottom:58px;
 }
+.drink-list.opens-up{top:auto;bottom:calc(100% + 5px)}
 #form #drinks .drink-list label{display:flex;align-items:center;gap:12px;min-height:44px;padding:0 12px;margin:0;font-size:15px;font-weight:400;cursor:pointer;border-radius:10px}
 #form #drinks .drink-list input{position:static;opacity:1;margin:0;width:18px;height:18px;accent-color:var(--wine)}
 .drink-list label:hover{background:var(--cream)}

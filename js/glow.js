@@ -57,13 +57,13 @@ function syncGuests(company){
   $('#add-guest').hidden=count+1>=maxGuests;
   if(count+1>=maxGuests)$('#guest-count').textContent+=' Для остальных гостей заполните отдельную анкету.';
 }
-$('#add-guest').onclick=()=>{
+$('#add-guest').onclick=event=>{
   const pair=form.elements.company.value==='pair';
   form.elements.company.value='group';
   const target=pair&&guests.children[1]?guests.children[1]:addGuest();
   if(pair)form.querySelector('[name=company]:checked').dispatchEvent(new Event('change',{bubbles:true}));
   else updateQuestions();
-  target.querySelector('[name=companion]').focus();
+  if(!event.detail)target.querySelector('[name=companion]').focus({preventScroll:true});
 };
 guests.addEventListener('click',event=>{
   const remove=event.target.closest('.remove-guest');
@@ -75,7 +75,7 @@ guests.addEventListener('click',event=>{
     form.elements.company.value='pair';
     form.querySelector('[name=company]:checked').dispatchEvent(new Event('change',{bubbles:true}));
   }else updateQuestions();
-  next.querySelector('[name=companion]').focus();
+  if(!event.detail)next.querySelector('[name=companion]').focus({preventScroll:true});
 });
 const standardWines=['Сухое','Полусухое','Полусладкое','Сладкое'];
 const wines=[
@@ -135,7 +135,7 @@ const drinkGroups={
     ['Вода','💧','#70b7cd',['Без газа','Слабогазированная','Газированная']],
   ],
   'Кофе и чай':[
-    ['Кофе','☕','#b98260',['Американо','Капучино','Латте','Эспрессо','Флэт уайт','Раф','С молоком','Без кофеина']],
+    ['Кофе','☕','#b98260'],
     ['Чай','🫖','#adbb72',['Чёрный','Зелёный','С бергамотом','С жасмином','Молочный улун','Травяной','С мятой','Ягодный','Облепиховый','Имбирный с лимоном']],
   ],
 };
@@ -152,8 +152,17 @@ function alignDrink(){
   if(!activeDrink)return;
   const {button,panel}=activeDrink;
   const bounds=$('#drinks').getBoundingClientRect();
-  const space=bounds.right-button.getBoundingClientRect().left;
-  panel.style.left=Math.min(0,space-panel.offsetWidth)+'px';
+  const rect=button.getBoundingClientRect();
+  const viewport=window.visualViewport;
+  const top=viewport?.offsetTop||0;
+  const bottom=top+(viewport?.height||innerHeight);
+  const above=rect.top-Math.max(top,$('header').getBoundingClientRect().bottom)-14;
+  const below=bottom-rect.bottom-14;
+  // Fit the list around its trigger. Only the list should scroll.
+  const up=above>below&&below<panel.scrollHeight+2;
+  panel.classList.toggle('opens-up',up);
+  panel.style.maxHeight='min(65svh, '+Math.max(0,up?above:below)+'px)';
+  panel.style.left=Math.min(0,bounds.right-rect.left-panel.offsetWidth)+'px';
 }
 function addDrink([name,symbol,color,options]){
   if(!options||options.length===1){
@@ -226,7 +235,6 @@ function addDrink([name,symbol,color,options]){
     button.classList.toggle('picked',!!selected.length);
     button.setAttribute('aria-label',[name,...selected.map(input=>input.value)].join(', '));
     all.textContent=selected.length===options.length?'Снять все':'Выбрать все';
-    if(!panel.hidden)alignDrink();
   }
   button.onclick=()=>{
     const open=panel.hidden;
@@ -237,7 +245,6 @@ function addDrink([name,symbol,color,options]){
     panel.hidden=false;
     panel.scrollTop=0;
     alignDrink();
-    panel.scrollIntoView({block:'nearest',inline:'nearest'});
   };
   all.onclick=()=>{
     const checked=choices.some(input=>!input.checked);
@@ -270,6 +277,7 @@ function outsideDrink(event){
 document.addEventListener('click',outsideDrink);
 document.addEventListener('focusin',outsideDrink);
 window.addEventListener('resize',alignDrink);
+window.visualViewport?.addEventListener('resize',alignDrink);
 // Keep human-readable entries in Responses. Only compact long group replies
 // to fit the 1000-character Apps Script field. Wine formulas require spaced slashes.
 function chosenDrinks(data,compact=false){
