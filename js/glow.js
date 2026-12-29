@@ -176,44 +176,51 @@ const lamp=$('#lamp'), rsvp=$('#rsvp'), hero=$('.hero'), details=$('#details');
 const motionPref=matchMedia('(prefers-reduced-motion: reduce)');
 let motionOff=motionPref.matches;
 const glow=$('#glow');
-const cursorGlow=$('#cursor-glow');
-let glowFrame=0, lastFrame=0, x=0, y=0, targetX=0, targetY=0;
-function followCursor(now){
-  const ease=1-Math.exp(-Math.max(0,now-lastFrame)/65);
-  lastFrame=now;
-  x+=(targetX-x)*ease;
-  y+=(targetY-y)*ease;
-  if(Math.hypot(targetX-x,targetY-y)<.4){
-    x=targetX;
-    y=targetY;
-    glowFrame=0;
+const backTop=$('#back-top');
+const firefly=$('#firefly');
+let flight;
+let lightX=16, lightY=32;
+// Sample a new curved path per flight. Only the transform animates between stops.
+function drift(){
+  const random=(low,high)=>low+Math.random()*(high-low);
+  const side=lightX<50?1:-1;
+  const hop=Math.random()<.35;
+  const endX=hop?lightX+side*random(9,24):side>0?random(63,94):random(6,37);
+  const endY=random(17,87);
+  const bendX=random(7,93), bendY=random(14,90);
+  const curl=hop?random(3,6):random(1,3);
+  const frames=Array.from({length:49},(_,i)=>{
+    const t=i/48, u=1-t, arc=Math.sin(Math.PI*t);
+    const x=u*u*lightX+2*u*t*bendX+t*t*endX+curl*arc*Math.sin(3*Math.PI*t);
+    const y=u*u*lightY+2*u*t*bendY+t*t*endY+curl*arc*Math.cos(3*Math.PI*t);
+    const size=1+arc*.22*Math.sin(4*Math.PI*t);
+    return {transform:'translate3d('+x+'vw,'+y+'svh,0) translate(-50%,-50%) scale('+size+')'};
+  });
+  lightX=endX;
+  lightY=endY;
+  flight=firefly.animate(frames,{
+    duration:hop?random(2100,3400):random(4200,6700),
+    easing:'cubic-bezier(.36,0,.58,1)',endDelay:random(80,480),fill:'forwards'
+  });
+  flight.onfinish=()=>{
+    flight.cancel();
+    flight=null;
+    if(!motionOff&&!document.hidden)drift();
+  };
+}
+function syncLight(){
+  if(motionOff){
+    if(flight){flight.onfinish=null;flight.cancel();flight=null}
+    firefly.classList.remove('lit');
+  }else if(document.hidden){
+    flight?.pause();
   }else{
-    glowFrame=requestAnimationFrame(followCursor);
+    if(flight)flight.play();
+    else drift();
+    firefly.classList.add('lit');
   }
-  cursorGlow.style.transform='translate3d('+x+'px,'+y+'px,0) translate(-50%,-50%)';
 }
-function hideCursorGlow(){
-  cancelAnimationFrame(glowFrame);
-  glowFrame=0;
-  cursorGlow.classList.remove('lit');
-}
-addEventListener('pointermove',e=>{
-  if(motionOff || e.pointerType!=='mouse')return;
-  targetX=e.clientX;
-  targetY=e.clientY;
-  if(!cursorGlow.classList.contains('lit')){
-    x=targetX;
-    y=targetY;
-    cursorGlow.classList.add('lit');
-  }
-  if(!glowFrame){
-    lastFrame=performance.now();
-    glowFrame=requestAnimationFrame(followCursor);
-  }
-},{passive:true});
-document.documentElement.addEventListener('pointerleave',hideCursorGlow);
-addEventListener('blur',hideCursorGlow);
-addEventListener('pointerdown',e=>{if(e.pointerType!=='mouse')hideCursorGlow()},{passive:true});
+document.addEventListener('visibilitychange',syncLight);
 // Uneven pools of reflected candlelight on the edges of the frame.
 for(const layer of [$('.light'),details]){
   const dust=document.createElement('div');
@@ -233,7 +240,7 @@ for(const layer of [$('.light'),details]){
 }
 function setMotion(off){
   motionOff=off;
-  if(off)hideCursorGlow();
+  syncLight();
   glow.setAttribute('aria-pressed',!off);
   document.documentElement.classList.toggle('still',off);
   draw();
@@ -260,10 +267,12 @@ function draw(){
   lamp.classList.toggle('fitting-now',area.top<h && area.bottom>0);
   const d=details.getBoundingClientRect();
   const sh=hero.getBoundingClientRect().bottom;
+  backTop.classList.toggle('show',scrollY>h*.65);
+  firefly.classList.toggle('quiet',box.top<h*.8 || (area.top<h*.8 && area.bottom>h*.2));
   const progress=clamp((h-sh)/(rsvp.offsetTop-h*.25));
-  const coversContent=innerWidth<=600 && lampClearance.some(el=>{
+  const coversContent=innerWidth<=960 && lampClearance.some(el=>{
     const rect=el.getBoundingClientRect();
-    const bottom=h-15-(motionOff?0:progress*Math.min(h*.32,260)*.65);
+    const bottom=h-68-(motionOff?0:progress*Math.min(h*.32,260)*.65);
     return rect.top<bottom+24 && rect.bottom>bottom-105;
   });
   lamp.classList.toggle('show',sh<h*.7 && box.top>h*.54 && !coversContent);
