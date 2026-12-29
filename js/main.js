@@ -27,13 +27,14 @@ const start = new Date('2027-06-02T00:00:00+05:00');
 const end = new Date('2027-06-03T00:00:00+05:00');
 const stamp = new Date().toISOString().replace(/[-:]/g,'').replace(/\.\d{3}Z$/, 'Z');
 const title = 'Свадьба Романа и Виолетты';
-const city = 'Свердловская область, Каменский район, деревня Перебор, улица Советская, 1а';
+const city = $('#venue-address').innerText.replace(/\s+/g,' ').trim();
 $('#map').href='https://yandex.ru/maps/?text='+encodeURIComponent(city);
 const campTitle='Вечер у костра с Романом и Виолеттой';
+const venueLink='https://gellers.ru/#location';
+const calendarDetails='Точное время сообщим позже. Адрес и карта — '+venueLink;
 $('#google-next').href='https://calendar.google.com/calendar/render?'+new URLSearchParams({
-  action:'TEMPLATE',text:campTitle,dates:'20270603/20270604',location:city,details:'Точное время сообщим позже. https://gellers.ru/'
+  action:'TEMPLATE',text:campTitle,dates:'20270603/20270604',details:calendarDetails
 });
-const place='LOCATION:'+city.replaceAll(',', '\\,');
 function foldLine(line){
   let count=0;
   let result='';
@@ -46,15 +47,15 @@ function foldLine(line){
   return result;
 }
 $('#google').href = 'https://calendar.google.com/calendar/render?' + new URLSearchParams({
-  action:'TEMPLATE',text:title,dates:'20270602/20270603',location:city,details:'Точное время сообщим позже. https://gellers.ru/'
+  action:'TEMPLATE',text:title,dates:'20270602/20270603',details:calendarDetails
 });
 const ics = ['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Gellers//Wedding//RU','BEGIN:VEVENT',
   'UID:wedding-20270602@gellers.ru','DTSTAMP:'+stamp,
-  'DTSTART;VALUE=DATE:20270602','DTEND;VALUE=DATE:20270603','SUMMARY:'+title,place,'URL:https://gellers.ru/',
-  'DESCRIPTION:Точное время сообщим позже.',
+  'DTSTART;VALUE=DATE:20270602','DTEND;VALUE=DATE:20270603','SUMMARY:'+title,'URL:'+venueLink,
+  'DESCRIPTION:'+calendarDetails,
   'END:VEVENT','BEGIN:VEVENT','UID:wedding-20270603@gellers.ru','DTSTAMP:'+stamp,
-  'DTSTART;VALUE=DATE:20270603','DTEND;VALUE=DATE:20270604','SUMMARY:'+campTitle,place,
-  'DESCRIPTION:Точное время сообщим позже.','END:VEVENT','END:VCALENDAR',''].map(foldLine).join('\r\n');
+  'DTSTART;VALUE=DATE:20270603','DTEND;VALUE=DATE:20270604','SUMMARY:'+campTitle,'URL:'+venueLink,
+  'DESCRIPTION:'+calendarDetails,'END:VEVENT','END:VCALENDAR',''].map(foldLine).join('\r\n');
 $('#ics').href = URL.createObjectURL(new Blob([ics],{type:'text/calendar;charset=utf-8'}));
 function countdown(){
   const s = Math.ceil((start-Date.now())/1000);

@@ -113,7 +113,7 @@ body:has(.drink-choice>button[aria-expanded=true]) #back-top{opacity:0;visibilit
   #invite .copy{padding:70px 6vw}
 }
 @media(max-width:760px){
-  .hero .dateline{font-size:clamp(8px,2.35vw,11px);gap:10px;letter-spacing:.155em}
+  .hero .dateline{font-size:clamp(11px,3vw,14px);letter-spacing:.2em}
   #invite .letter{grid-template-columns:1fr}
   #invite .prints{height:clamp(450px,128vw,88svh)}
   #invite .copy{min-height:auto;padding:54px 14vw 48px 6vw}
@@ -157,7 +157,7 @@ body:has(.drink-choice>button[aria-expanded=true]) #back-top{opacity:0;visibilit
 .place{display:flex;flex-direction:column;align-items:center;justify-content:center;padding:70px 5vw}
 .place .pin{width:42px;color:var(--wine);margin-bottom:19px}
 #location h2{font-size:clamp(66px,7.8vw,150px);line-height:.89;letter-spacing:-.06em;margin:26px 0 34px}
-#location p:not(.label){line-height:1.7;font-size:clamp(14px,1.14vw,20px)}
+#location #venue-address{line-height:1.65;font-size:clamp(13px,1vw,15px);text-wrap:balance}
 #copy-place{font-size:13px;border-bottom:1px solid var(--oak);margin-top:20px}
 #location a{margin-top:34px}
 @media(max-width:960px){
