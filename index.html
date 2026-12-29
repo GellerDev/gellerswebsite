@@ -11,7 +11,7 @@
 <link rel="stylesheet" href="css/fonts.css">
 <link rel="stylesheet" href="css/style.css?v=2">
 <link rel="stylesheet" href="css/glow.css?v=3">
-<link rel="stylesheet" href="css/june.css?v=3">
+<link rel="stylesheet" href="css/june.css?v=4">
 <link rel="stylesheet" href="css/atelier.css">
 </head>
 <body id="top">
@@ -347,10 +347,12 @@
           </fieldset>
           <fieldset id="drinks"><legend>Что предпочитаете из напитков?</legend>
             <small>Можно выбрать несколько вариантов.</small>
+            <label id="other-choice"><input type="checkbox" id="other-drink" name="otherDrink"><span><i aria-hidden="true">✨</i>Другое (укажу в комментариях)</span></label>
           </fieldset>
         </fieldset>
         <label>Комментарий <small id="commentTip">Расскажите об аллергиях, особенностях питания или продуктах, которых стоит избегать. Здесь же можно оставить пожелания для вас обоих или предложить песню для танцев.</small>
-        <textarea name="comment" aria-describedby="commentTip" placeholder="Например, я не ем рыбу, а у моего спутника аллергия на орехи." rows="4" maxlength="1000"></textarea></label>
+        <small id="other-hint" hidden>Напишите, пожалуйста, какой ещё напиток вы хотите.</small>
+        <textarea name="comment" aria-describedby="commentTip other-hint" placeholder="Например, я не ем рыбу, а у моего спутника аллергия на орехи." rows="4" maxlength="1000"></textarea></label>
         <button class="btn" type="submit" disabled>Отправить ответ</button>
         <small>Ваш ответ получат Роман и Виолетта. Мы сохраним его в Google Таблицах для подготовки праздника.</small>
         <small id="send-error" role="alert" hidden></small>
@@ -396,7 +398,7 @@
 </a>
 <div id="firefly" aria-hidden="true"></div>
 <script src="js/main.js?v=3"></script>
-<script src="js/glow.js?v=5"></script>
+<script src="js/glow.js?v=6"></script>
 <script src="js/june.js"></script>
 <script src="js/atelier.js"></script>
 </body></html>

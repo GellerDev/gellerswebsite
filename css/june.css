@@ -76,32 +76,35 @@ figure{margin:0}
 #form #drinks label span:hover{background:color-mix(in srgb,var(--drink) 30%,#fffaf2)}
 #form #drinks input:checked+span{background:color-mix(in srgb,var(--drink) 53%,#fffbf7);border-color:color-mix(in srgb,var(--drink) 60%,#382321);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--drink) 60%,#382321)}
 #form #drinks input:checked+span:after{content:'✓';font-weight:600}
-.wine-choice{display:inline-block;position:relative;margin:4px 5px 4px 0}
-.wine-choice>button{
+.drink-choice{display:inline-block;position:relative;margin:4px 5px 4px 0}
+.drink-choice>button{
   display:inline-flex;gap:7px;align-items:center;position:relative;
   font:400 14px/1.35 var(--body);padding:9px 14px;border-radius:28px;
   background:color-mix(in srgb,var(--drink) 20%,#fffaf2);
   border:1px solid color-mix(in srgb,var(--drink) 58%,#fffaf2);
 }
-.wine-choice b{font-weight:400}
-.wine-choice>button:after{content:"";width:6px;height:6px;border:solid currentColor;border-width:0 1.5px 1.5px 0;transform:translateY(-2px) rotate(45deg);margin-left:2px}
-.wine-choice>button[aria-expanded=true]:after{transform:translateY(2px) rotate(225deg)}
-.wine-choice>button:is(:hover,[aria-expanded=true]){border-color:var(--wine)}
-.wine-choice>button.picked{background:color-mix(in srgb,var(--drink) 53%,#fffbf7);border-color:color-mix(in srgb,var(--drink) 60%,#382321)}
-.wine-choice em{position:absolute;top:-7px;right:0;border-radius:50%;background:var(--wine);color:white;font:600 12px/19px var(--body);width:19px}
-.wine-list{
-  position:absolute;z-index:6;top:calc(100% + 5px);left:0;width:min(240px,85vw);
+.drink-choice b{font-weight:400}
+.drink-choice>button:after{content:"";width:6px;height:6px;border:solid currentColor;border-width:0 1.5px 1.5px 0;transform:translateY(-2px) rotate(45deg);margin-left:2px}
+.drink-choice>button[aria-expanded=true]:after{transform:translateY(2px) rotate(225deg)}
+.drink-choice>button:is(:hover,[aria-expanded=true]){border-color:var(--wine)}
+.drink-choice>button.picked{background:color-mix(in srgb,var(--drink) 53%,#fffbf7);border-color:color-mix(in srgb,var(--drink) 60%,#382321)}
+.drink-choice em{position:absolute;top:-7px;right:0;border-radius:50%;background:var(--wine);color:white;font:600 12px/19px var(--body);width:19px}
+.drink-list{
+  position:absolute;z-index:6;top:calc(100% + 5px);left:0;width:min(256px,85vw);
   padding:6px;background:#fffaf2;border:1px solid var(--line);border-radius:16px;
-  box-shadow:0 12px 32px #3a231d2b;scroll-margin:54px 0 16px;max-height:65svh;overflow:auto;
+  box-shadow:0 12px 32px #3a231d2b;scroll-margin:54px 0 16px;max-height:65svh;overflow:auto;overscroll-behavior:contain;
 }
-#form #drinks .wine-list label{display:flex;align-items:center;gap:12px;min-height:44px;padding:0 12px;margin:0;font-size:15px;font-weight:400;cursor:pointer;border-radius:10px}
-#form #drinks .wine-list input{position:static;opacity:1;margin:0;width:18px;height:18px;accent-color:var(--wine)}
-.wine-list label:hover{background:var(--cream)}
-.wine-list label:has(:checked){background:color-mix(in srgb,var(--drink) 25%,#fffaf2)}
-.wine-list div{display:flex;justify-content:space-between;padding:6px 4px 0;border-top:1px solid var(--line);margin-top:4px}
-.wine-list button{font-size:14px;min-height:40px;padding:0 8px;color:var(--wine)}
-.wine-list button:last-child{border-radius:22px;background:var(--wine);color:white;padding:0 14px}
-@media(max-width:700px){.wine-choice>button{font-size:13px;padding:10px 11px;gap:5px}}
+#form #drinks .drink-list label{display:flex;align-items:center;gap:12px;min-height:44px;padding:0 12px;margin:0;font-size:15px;font-weight:400;cursor:pointer;border-radius:10px}
+#form #drinks .drink-list input{position:static;opacity:1;margin:0;width:18px;height:18px;accent-color:var(--wine)}
+.drink-list label:hover{background:var(--cream)}
+.drink-list label:has(:checked){background:color-mix(in srgb,var(--drink) 25%,#fffaf2)}
+.drink-list div{display:flex;justify-content:space-between;padding:6px 4px 0;border-top:1px solid var(--line);margin-top:4px}
+.drink-list button{font-size:14px;min-height:40px;padding:0 8px;color:var(--wine)}
+.drink-list button:last-child{border-radius:22px;background:var(--wine);color:white;padding:0 14px}
+@media(max-width:700px){.drink-choice>button{font-size:13px;padding:10px 11px;gap:5px}}
+#form #drinks #other-choice{--drink:#a89dc5;max-width:100%}
+#form #other-hint{color:var(--wine);text-align:left;font-weight:600}
+#form textarea{scroll-margin-top:90px}
 #form input[name=name],#form #companion input{font-size:16px}
 @media(min-width:761px) and (max-width:1000px){
   #rsvp .wrap{width:85%;margin:0 auto}

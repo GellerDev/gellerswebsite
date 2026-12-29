@@ -74,50 +74,44 @@ guests.addEventListener('click',event=>{
   updateQuestions();
   next.querySelector('[name=companion]').focus();
 });
-const wines=[
-  ['Игристое','🥂','#e7bd55'],['Белое вино','🍇','#c5bd6c'],['Красное вино','🍷','#b04e60'],
-  ['Розовое вино','🌷','#e68e9b'],['Безалкогольное вино','🍾','#b993ad']
-];
-const drinks=[
-  ['Пиво','🍺','#e39d3c'],['Виски','🥃','#bd7e4e'],
-  ['Коньяк','🟤','#b76d4f'],['Водка','🧊','#85b3ce'],['Джин','🌿','#6ea48c'],
-  ['Ром','🏝️','#bd9154'],['Коктейли','🍸','#bc8cc5'],
-  ['Безалкогольное пиво','🍻','#dda747'],['Лимонад','🍋','#d6cb4e'],['Сок','🍊','#f59856'],
-  ['Вода','💧','#70b7cd'],['Другое','✨','#a89dc5']
-];
-function addDrink([name,symbol,color]){
-  const label=document.createElement('label');
-  const input=document.createElement('input');
-  input.type='checkbox';
-  input.value=name;
-  input.name='drinks';
-  const text=document.createElement('span');
-  const icon=document.createElement('i');
-  icon.setAttribute('aria-hidden','true');
-  icon.textContent=symbol;
-  text.append(icon,document.createTextNode(name));
-  label.style.setProperty('--drink',color);
-  label.append(input,text);
-  $('#drinks').append(label);
-}
 const standardWines=['Сухое','Полусухое','Полусладкое','Сладкое'];
-let activeWine;
-function closeWine(){
-  if(!activeWine)return;
-  activeWine.panel.hidden=true;
-  activeWine.button.setAttribute('aria-expanded','false');
-  activeWine=null;
+// Sheets stores one comma-separated entry per drink, with choices separated by " / ".
+const drinks=[
+  ['Игристое','🥂','#e7bd55',['Экстра брют','Брют',...standardWines]],
+  ['Белое вино','🍇','#c5bd6c',standardWines],
+  ['Красное вино','🍷','#b04e60',standardWines],
+  ['Розовое вино','🌷','#e68e9b',standardWines],
+  ['Безалкогольное вино','🍾','#b993ad',standardWines],
+  ['Пиво','🍺','#e39d3c',['Светлый лагер','Тёмный лагер','Пшеничное','IPA','Стаут']],
+  ['Виски','🥃','#bd7e4e',['Односолодовый','Купажированный','Бурбон','Ирландский']],
+  ['Коньяк','🟤','#b76d4f',['3 года','5 лет','КВ','VS','VSOP','XO']],
+  ['Водка','🧊','#85b3ce',['Классическая','Лимонная','Клюквенная','Ванильная']],
+  ['Джин','🌿','#6ea48c',['London Dry','Цитрусовый','Розовый','Old Tom']],
+  ['Ром','🏝️','#bd9154',['Белый','Золотой','Тёмный','Пряный']],
+  ['Коктейли','🍸','#bc8cc5',['Мохито','Джин-тоник','Апероль шприц','Маргарита','Виски сауэр','Негрони']],
+  ['Безалкогольное пиво','🍻','#dda747',['Светлый лагер','Пшеничное','Тёмное','IPA']],
+  ['Лимонад','🍋','#d6cb4e',['Лимонный','Тархун','Дюшес','Байкал','Ягодный','Имбирный']],
+  ['Сок','🍊','#f59856',['Яблочный','Апельсиновый','Вишнёвый','Ананасовый','Мультифрукт','Томатный']],
+  ['Вода','💧','#70b7cd',['Без газа','Слабогазированная','Газированная']]
+];
+const otherDrink=$('#other-drink'), commentInput=form.elements.comment;
+let activeDrink;
+function closeDrink(){
+  if(!activeDrink)return;
+  activeDrink.panel.hidden=true;
+  activeDrink.button.setAttribute('aria-expanded','false');
+  activeDrink=null;
 }
-function alignWine(){
-  if(!activeWine)return;
-  const {button,panel}=activeWine;
+function alignDrink(){
+  if(!activeDrink)return;
+  const {button,panel}=activeDrink;
   const bounds=$('#drinks').getBoundingClientRect();
   const space=bounds.right-button.getBoundingClientRect().left;
   panel.style.left=Math.min(0,space-panel.offsetWidth)+'px';
 }
-function addWine([name,symbol,color],index){
+function addDrink([name,symbol,color,options],index){
   const box=document.createElement('div');
-  box.className='wine-choice';
+  box.className='drink-choice';
   box.style.setProperty('--drink',color);
   const button=document.createElement('button');
   button.type='button';
@@ -126,21 +120,20 @@ function addWine([name,symbol,color],index){
   button.querySelector('b').textContent=name;
   const badge=button.querySelector('em');
   const panel=document.createElement('div');
-  panel.id='wine-list-'+index;
-  panel.className='wine-list';
+  panel.id='drink-list-'+index;
+  panel.className='drink-list';
   panel.hidden=true;
   panel.setAttribute('role','group');
   panel.setAttribute('aria-label',name);
   button.setAttribute('aria-controls',panel.id);
   button.setAttribute('aria-expanded','false');
-  const levels=name==='Игристое'?['Экстра брют','Брют',...standardWines]:standardWines;
-  const choices=levels.map(level=>{
+  const choices=options.map(option=>{
     const label=document.createElement('label');
     const input=document.createElement('input');
     input.type='checkbox';
-    input.name='wine:'+name;
-    input.value=level.toLowerCase();
-    label.append(input,level);
+    input.name='drink:'+name;
+    input.value=option;
+    label.append(input,option);
     panel.append(label);
     return input;
   });
@@ -153,24 +146,24 @@ function addWine([name,symbol,color],index){
   actions.append(all,done);
   panel.append(actions);
   box.append(button,panel);
-  $('#drinks').append(box);
+  $('#other-choice').before(box);
   function sync(){
     const selected=choices.filter(input=>input.checked);
     badge.hidden=!selected.length;
     badge.textContent=selected.length;
     button.classList.toggle('picked',!!selected.length);
     button.setAttribute('aria-label',[name,...selected.map(input=>input.value)].join(', '));
-    all.textContent=selected.length===levels.length?'Снять все':'Выбрать все';
-    if(!panel.hidden)alignWine();
+    all.textContent=selected.length===options.length?'Снять все':'Выбрать все';
+    if(!panel.hidden)alignDrink();
   }
   button.onclick=()=>{
     const open=panel.hidden;
-    closeWine();
+    closeDrink();
     if(!open)return;
-    activeWine={button,panel};
+    activeDrink={button,panel};
     button.setAttribute('aria-expanded','true');
     panel.hidden=false;
-    alignWine();
+    alignDrink();
     panel.scrollIntoView({block:'nearest',inline:'nearest'});
   };
   all.onclick=()=>{
@@ -179,7 +172,7 @@ function addWine([name,symbol,color],index){
     sync();
   };
   function finish(){
-    closeWine();
+    closeDrink();
     button.focus({preventScroll:true});
   }
   done.onclick=finish;
@@ -190,35 +183,45 @@ function addWine([name,symbol,color],index){
   window.addEventListener('pageshow',sync);
   sync();
 }
-wines.forEach(addWine);
 drinks.forEach(addDrink);
-function outsideWine(event){
-  if(activeWine&&!activeWine.button.parentElement.contains(event.target))closeWine();
+function outsideDrink(event){
+  if(activeDrink&&!activeDrink.button.parentElement.contains(event.target))closeDrink();
 }
-document.addEventListener('click',outsideWine);
-document.addEventListener('focusin',outsideWine);
-window.addEventListener('resize',alignWine);
+document.addEventListener('click',outsideDrink);
+document.addEventListener('focusin',outsideDrink);
+window.addEventListener('resize',alignDrink);
 function chosenDrinks(data){
   const selected=[];
-  for(const [name] of wines){
-    const levels=data.getAll('wine:'+name);
-    if(levels.length)selected.push(name+' ('+levels.join(' / ')+')');
+  for(const [name] of drinks){
+    const variants=data.getAll('drink:'+name);
+    if(variants.length)selected.push(name+' ('+variants.join(' / ')+')');
   }
-  return selected.concat(data.getAll('drinks')).join(', ');
+  if(data.has('otherDrink'))selected.push('Другое');
+  return selected.join(', ');
 }
+function syncOtherDrink(){
+  const requested=form.elements.attend.value==='yes'&&otherDrink.checked;
+  commentInput.required=requested;
+  commentInput.setCustomValidity(requested&&!commentInput.value.trim()?'Напишите, какой напиток вы хотите.':'');
+  $('#other-hint').hidden=!requested;
+}
+commentInput.addEventListener('input',syncOtherDrink);
+otherDrink.addEventListener('change',syncOtherDrink);
 function updateQuestions(){
   const yes=form.elements.attend.value==='yes';
   const company=yes?form.elements.company.value:'';
   attending.hidden=attending.disabled=!yes;
   syncGuests(company);
-  $('#drinks small').textContent=party.hidden?'Можно выбрать несколько вариантов.':'Выберите напитки для всех, кто придёт с вами, и для себя.';
+  syncOtherDrink();
+  $('#drinks small').textContent=party.hidden?'Нажмите на напиток и отметьте один или несколько вариантов.':'Выберите напитки для всей компании. В каждом списке можно отметить несколько вариантов.';
   $('#commentTip').textContent=form.elements.attend.value==='no'?'Если хотите, оставьте пару слов для нас.':
     'Расскажите об аллергиях, особенностях питания или продуктах, которых стоит избегать. '+(!party.hidden?'Укажите, к кому из вас это относится. ':'')+'Можно добавить любимый напиток или предложить песню для танцев.';
-  $('textarea').placeholder=!party.hidden?'Например, я не ем рыбу, а у Саши аллергия на орехи.':yes?'Например, у меня аллергия на орехи.':'Ваши пожелания';
+  commentInput.placeholder=!party.hidden?'Например, я не ем рыбу, а у Саши аллергия на орехи.':yes?'Например, у меня аллергия на орехи.':'Ваши пожелания';
 }
 form.addEventListener('change',event=>{
   if(event.target.matches('[name=attend],[name=company],.child-toggle input'))updateQuestions();
 });
+window.addEventListener('pageshow',updateQuestions);
 updateQuestions();
 function showSendError(message){
   sendError.textContent=message;
@@ -245,10 +248,15 @@ form.onsubmit=async e=>{
     showSendError('Имена и комментарий не помещаются в одну анкету. Сократите текст на '+(comment.length-maxComment)+' симв. или заполните отдельную анкету для части гостей.');
     return;
   }
+  const drinkText=yes?chosenDrinks(data):'';
+  if(drinkText.length>1000){
+    showSendError('Список напитков слишком длинный. Уберите несколько вариантов или заполните отдельную анкету для части гостей.');
+    return;
+  }
   const body=new URLSearchParams({
     name:data.get('name').trim(),attend:data.get('attend'),
     guests:String(yes?1+companions.length:0),
-    drinks:yes?chosenDrinks(data):'',comment
+    drinks:drinkText,comment
   });
   sendButton.disabled=true;
   sendButton.textContent='Отправляем…';
