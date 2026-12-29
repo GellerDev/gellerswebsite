@@ -3,7 +3,12 @@ const CONFIG = { rsvpUrl: 'https://script.google.com/macros/s/AKfycbzLPIXjBYB2dG
 
 const $ = selector => document.querySelector(selector);
 const greeting = new URLSearchParams(location.search).get('guest')?.trim();
-if (greeting) $('#greeting').textContent = greeting.slice(0,80).replace(/[!.,]+$/, '') + '!';
+if (greeting) {
+  const title = $('#greeting');
+  const address = greeting.replace(/\s+/g,' ').replace(/[,]+$/, '');
+  title.textContent = /[!?.…]$/.test(address) ? address : address + '!';
+  title.classList.toggle('long-greeting',address.length>26);
+}
 
 const menu = $('#nav');
 const burger = $('#burger');
