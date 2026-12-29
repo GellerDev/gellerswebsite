@@ -1,11 +1,12 @@
 /* Full-height portraits */
 figure{margin:0}
-#invite .letter{width:100%;padding:0;gap:0;grid-template-columns:49% 51%;align-items:stretch}
+#invite .letter{width:100%;padding:0;gap:0;grid-template-columns:min(49%,clamp(430px,max(36vw,51svh),720px)) minmax(0,1fr);align-items:center}
 .prints{width:100%;position:relative;margin:0}
-.prints figure{position:absolute;inset:0}
-.prints img,.rings img{height:100%;width:100%;object-fit:cover;object-position:50% 34%}
-.prints .heart{top:auto;bottom:7%;left:90%;max-width:106px;stroke:#942c39}
-#invite .copy{align-self:center;padding:clamp(85px,11vw,195px) 7vw;min-height:min(84svh,940px);display:flex;flex-direction:column;justify-content:center}
+.prints figure{position:relative;z-index:4}
+.prints img{height:auto;object-fit:contain}
+.rings img{height:100%;width:100%;object-fit:cover;object-position:50% 34%}
+.prints .heart{top:auto;bottom:7%;left:102%;width:min(14%,5vw);stroke:#942c39}
+#invite .copy{justify-self:center;padding:clamp(85px,11vw,195px) 7vw;display:flex;flex-direction:column;justify-content:center}
 #invite .copy h2{font-size:clamp(46px,5.1vw,90px)}
 #invite .copy h2.long-greeting{font-size:clamp(34px,3.6vw,66px);line-height:1.1}
 #invite .copy p:not(.label){max-width:520px}
@@ -119,9 +120,9 @@ body:has(.drink-choice>button[aria-expanded=true]) #back-top{opacity:0;visibilit
 @media(max-width:760px){
   .hero .dateline{font-size:clamp(11px,3vw,14px);letter-spacing:.2em}
   #invite .letter{grid-template-columns:1fr}
-  #invite .prints{height:clamp(450px,128vw,88svh)}
+  #invite .prints{max-width:540px;margin-inline:auto}
   #invite .copy{min-height:auto;padding:54px 14vw 48px 6vw}
-  .prints .heart{bottom:-7%;left:auto;right:9%;width:20%;max-width:85px}
+  .prints .heart{bottom:-67px;left:auto;right:9%;width:60px}
   .save-dates{grid-template-columns:1fr;gap:34px;border-top:1px solid var(--line);padding-block:34px 44px}
   .time-note{font-size:14px;text-wrap:balance}
   .save-dates .label{margin-top:20px}
@@ -161,7 +162,7 @@ body:has(.drink-choice>button[aria-expanded=true]) #back-top{opacity:0;visibilit
 .place{display:flex;flex-direction:column;align-items:center;justify-content:center;padding:70px 5vw}
 .place .pin{width:42px;color:var(--wine);margin-bottom:19px}
 #location h2{font-size:clamp(66px,7.8vw,150px);line-height:.89;letter-spacing:-.06em;margin:26px 0 34px}
-#location #venue-address{line-height:1.65;font-size:clamp(13px,1vw,15px);text-wrap:balance}
+#location #venue-address{line-height:1.7;font-size:clamp(14px,1.14vw,20px);text-wrap:balance}
 #copy-place{font-size:13px;border-bottom:1px solid var(--oak);margin-top:20px}
 #location a{margin-top:34px}
 @media(max-width:960px){
