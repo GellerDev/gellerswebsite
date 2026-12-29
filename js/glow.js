@@ -75,22 +75,24 @@ guests.addEventListener('click',event=>{
   next.querySelector('[name=companion]').focus();
 });
 const standardWines=['Сухое','Полусухое','Полусладкое','Сладкое'];
-// Sheets stores one comma-separated entry per drink, with choices separated by " / ".
-const drinks=[
+const wines=[
   ['Игристое','🥂','#e7bd55',['Экстра брют','Брют',...standardWines]],
   ['Белое вино','🍇','#c5bd6c',standardWines],
   ['Красное вино','🍷','#b04e60',standardWines],
   ['Розовое вино','🌷','#e68e9b',standardWines],
-  ['Безалкогольное вино','🍾','#b993ad',standardWines],
-  ['Пиво','🍺','#e39d3c',['Светлый лагер','Тёмный лагер','Пшеничное','IPA','Стаут']],
-  ['Виски','🥃','#bd7e4e',['Односолодовый','Купажированный','Бурбон','Ирландский']],
-  ['Коньяк','🟤','#b76d4f',['3 года','5 лет','КВ','VS','VSOP','XO']],
-  ['Водка','🧊','#85b3ce',['Классическая','Лимонная','Клюквенная','Ванильная']],
-  ['Джин','🌿','#6ea48c',['London Dry','Цитрусовый','Розовый','Old Tom']],
-  ['Ром','🏝️','#bd9154',['Белый','Золотой','Тёмный','Пряный']],
-  ['Коктейли','🍸','#bc8cc5',['Мохито','Джин-тоник','Апероль шприц','Маргарита','Виски сауэр','Негрони']],
-  ['Безалкогольное пиво','🍻','#dda747',['Светлый лагер','Пшеничное','Тёмное','IPA']],
-  ['Лимонад','🍋','#d6cb4e',['Лимонный','Тархун','Дюшес','Байкал','Ягодный','Имбирный']],
+  ['Безалкогольное вино','🍾','#b993ad',standardWines]
+];
+const drinks=[
+  ...wines,
+  ['Пиво','🍺','#e39d3c',['Светлый лагер','Тёмный лагер','Пшеничное','IPA','Стаут','Пилснер','Нефильтрованное','Бархатное','Вишнёвое']],
+  ['Виски','🥃','#bd7e4e'],
+  ['Коньяк','🟤','#b76d4f'],
+  ['Водка','🧊','#85b3ce',['Классическая','Лимонная','Клюквенная','Ванильная','Кедровая','Брусничная','На меду']],
+  ['Джин','🌿','#6ea48c',['London Dry','Цитрусовый','Розовый','Old Tom','Грейпфрутовый','Клубничный','Голубой']],
+  ['Ром','🏝️','#bd9154',['Белый','Золотой','Тёмный','Пряный','Выдержанный','С кокосом','С ананасом']],
+  ['Коктейли','🍸','#bc8cc5',['Мохито','Джин-тоник','Апероль шприц','Маргарита','Виски сауэр','Негрони','Ром с колой','Виски с колой','Пина колада','Беллини']],
+  ['Безалкогольное пиво','🍻','#dda747',['Светлый лагер','Пшеничное','Тёмное','IPA','Нефильтрованное','Грейпфрут','Вишня','Малина']],
+  ['Лимонад','🍋','#d6cb4e',['Лимонный','Тархун','Дюшес','Байкал','Ягодный','Имбирный','Буратино','Крем-сода','Барбарис','Фейхоа','Кола']],
   ['Сок','🍊','#f59856',['Яблочный','Апельсиновый','Вишнёвый','Ананасовый','Мультифрукт','Томатный']],
   ['Вода','💧','#70b7cd',['Без газа','Слабогазированная','Газированная']]
 ];
@@ -110,6 +112,22 @@ function alignDrink(){
   panel.style.left=Math.min(0,space-panel.offsetWidth)+'px';
 }
 function addDrink([name,symbol,color,options],index){
+  if(!options){
+    const label=document.createElement('label');
+    label.style.setProperty('--drink',color);
+    const input=document.createElement('input');
+    input.type='checkbox';
+    input.name='drink:'+name;
+    input.value=name;
+    const text=document.createElement('span');
+    const icon=document.createElement('i');
+    icon.setAttribute('aria-hidden','true');
+    icon.textContent=symbol;
+    text.append(icon,name);
+    label.append(input,text);
+    $('#other-choice').before(label);
+    return;
+  }
   const box=document.createElement('div');
   box.className='drink-choice';
   box.style.setProperty('--drink',color);
@@ -163,6 +181,7 @@ function addDrink([name,symbol,color,options],index){
     activeDrink={button,panel};
     button.setAttribute('aria-expanded','true');
     panel.hidden=false;
+    panel.scrollTop=0;
     alignDrink();
     panel.scrollIntoView({block:'nearest',inline:'nearest'});
   };
@@ -190,14 +209,25 @@ function outsideDrink(event){
 document.addEventListener('click',outsideDrink);
 document.addEventListener('focusin',outsideDrink);
 window.addEventListener('resize',alignDrink);
-function chosenDrinks(data){
+// Keep human-readable entries in Responses. Only compact long group replies
+// to fit the 1000-character Apps Script field. Wine formulas require spaced slashes.
+function chosenDrinks(data,compact=false){
   const selected=[];
-  for(const [name] of drinks){
+  for(const drink of drinks){
+    const [name,,,options]=drink;
     const variants=data.getAll('drink:'+name);
-    if(variants.length)selected.push(name+' ('+variants.join(' / ')+')');
+    if(!variants.length)continue;
+    if(!options){
+      selected.push(name);
+      continue;
+    }
+    const divider=compact&&!wines.includes(drink)?'/':' / ';
+    const list=compact&&variants.length===options.length?'Все варианты':variants.join(divider);
+    selected.push(name+' ('+list+')');
   }
   if(data.has('otherDrink'))selected.push('Другое');
-  return selected.join(', ');
+  const text=selected.join(', ');
+  return !compact&&text.length>1000?chosenDrinks(data,true):text;
 }
 function syncOtherDrink(){
   const requested=form.elements.attend.value==='yes'&&otherDrink.checked;
@@ -213,7 +243,7 @@ function updateQuestions(){
   attending.hidden=attending.disabled=!yes;
   syncGuests(company);
   syncOtherDrink();
-  $('#drinks small').textContent=party.hidden?'Нажмите на напиток и отметьте один или несколько вариантов.':'Выберите напитки для всей компании. В каждом списке можно отметить несколько вариантов.';
+  $('#drinks small').textContent=party.hidden?'Можно выбрать несколько напитков. Нажмите на стрелку, чтобы отметить любимые варианты.':'Выберите напитки для всей компании. В каждом списке можно отметить несколько вариантов.';
   $('#commentTip').textContent=form.elements.attend.value==='no'?'Если хотите, оставьте пару слов для нас.':
     'Расскажите об аллергиях, особенностях питания или продуктах, которых стоит избегать. '+(!party.hidden?'Укажите, к кому из вас это относится. ':'')+'Можно добавить любимый напиток или предложить песню для танцев.';
   commentInput.placeholder=!party.hidden?'Например, я не ем рыбу, а у Саши аллергия на орехи.':yes?'Например, у меня аллергия на орехи.':'Ваши пожелания';
