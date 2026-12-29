@@ -1,419 +1,400 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="ru">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Роман & Виолетта — свадьба</title>
-  <meta name="description" content="Приглашение на нашу свадьбу 2 июня 2027">
-
-  <!-- Private event: keep the page out of search engines (see also robots.txt) -->
-  <meta name="robots" content="noindex, nofollow">
-
-  <!-- Link preview in messengers (Telegram, WhatsApp, VK) -->
-  <meta property="og:type" content="website">
-  <meta property="og:locale" content="ru_RU">
-  <meta property="og:url" content="https://gellers.ru/">
-  <meta property="og:title" content="Роман & Виолетта — свадьба">
-  <meta property="og:description" content="2 июня 2027 · Екатеринбург. Будем рады видеть вас на нашем празднике!">
-
-  <meta name="theme-color" content="#fbf8f3">
-  <link rel="icon" href="favicon.svg" type="image/svg+xml">
-
-  <!-- Fonts (all support Cyrillic) -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Great+Vibes&family=Montserrat:wght@300;400;500&display=swap" rel="stylesheet">
-
-  <link rel="stylesheet" href="css/style.css">
-
-  <!-- Lets CSS know JS is running (scroll animations hide content only then).
-       Skips the envelope intro if it was already opened this session or ?intro=0. -->
-  <script>
-    document.documentElement.classList.add('js');
-    try {
-      if (sessionStorage.getItem('introSeen') || /[?&]intro=0/.test(location.search)) {
-        document.documentElement.classList.add('intro-done');
-      }
-    } catch (e) {}
-  </script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#230f0c">
+<meta name="robots" content="noindex,nofollow">
+<title>Роман &amp; Виолетта — 2–3 июня 2027</title>
+<link rel="icon" href="favicon.svg">
+<meta name="referrer" content="no-referrer">
+<link rel="stylesheet" href="css/fonts.css">
+<link rel="stylesheet" href="css/style.css?v=2">
+<link rel="stylesheet" href="css/glow.css">
+<link rel="stylesheet" href="css/june.css">
+<link rel="stylesheet" href="css/atelier.css">
 </head>
-<body>
-
-  <!-- ===== ENVELOPE INTRO (shown once per session, see js/intro.js) ===== -->
-  <div class="intro" id="intro">
-    <div class="intro__inner">
-      <p class="intro__to" id="intro-to">Вам приглашение</p>
-
-      <div class="envelope" id="envelope">
-        <div class="envelope__back"></div>
-        <div class="envelope__letter" aria-hidden="true">
-          <p class="envelope__letter-pre">Мы женимся</p>
-          <p class="envelope__letter-names">Роман <span>&</span> Виолетта</p>
-          <p class="envelope__letter-date">02 · 06 · 2027</p>
-        </div>
-        <div class="envelope__pocket"></div>
-        <div class="envelope__flap"></div>
-        <button class="envelope__seal" id="seal" type="button" aria-label="Открыть приглашение">
-          Р<span>&</span>В
-        </button>
-      </div>
-
-      <p class="intro__hint">Нажмите на печать, чтобы открыть</p>
+<body id="top">
+<header>
+  <a href="#top" class="monogram" aria-label="Роман и Виолетта">Р<span>&amp;</span>В</a>
+  <nav id="nav">
+    <a href="#invite">Приглашение</a><a href="#schedule">Два дня</a><a href="#dresscode">Дресс-код</a><a href="#details">Пожелания</a>
+  </nav>
+  <a class="reply" href="#reply-form">Ответить <svg viewBox="0 0 20 20"><path d="M3 17 17 3M4 3h13v13"/></svg></a>
+  <button id="burger" aria-label="Меню" aria-expanded="false" aria-controls="nav"><i></i><i></i></button>
+</header>
+<main>
+  <section class="hero" aria-label="Свадебное приглашение">
+    <img class="doors" src="assets/frame1.webp" alt="Роман и Виолетта держатся за руки у резных дверей">
+    <img class="night" src="assets/frame5.webp" alt="Роман несёт Виолетту на руках под фонарями">
+    <div class="title">
+      <p class="kicker">Приглашение на свадьбу</p>
+      <h1>Роман
+        <svg role="img" aria-label="и" viewBox="0 0 164 150">
+          <path d="M152 132C120 162 49 83 62 35C67 16 92 0 104 12C124 34 30 65 19 99C8 133 62 137 94 93C112 69 122 50 153 55" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+          <path d="M86 10C35 31 77 100 119 129C89 121 18 37 86 10M91 55C45 83 3 117 39 124C3 121 4 94 91 55M93 95Q121 45 150 55Q122 55 93 95M95 36Q114 13 97 9Q119 12 95 36" fill="currentColor"/>
+        </svg>Виолетта
+      </h1>
+      <p class="dateline"><time datetime="2027-06-02">02–03 июня 2027</time><b></b>деревня Перебор</p>
     </div>
-  </div>
-
-  <!-- ===== STICKY TOP BAR (appears after the hero) ===== -->
-  <header class="topbar" id="topbar">
-    <a href="#top" class="topbar__logo" aria-label="В начало">Р<span>&</span>В</a>
-    <button class="topbar__burger" id="burger" type="button" aria-label="Меню" aria-expanded="false" aria-controls="menu">
-      <span></span><span></span>
-    </button>
-    <nav class="topbar__nav" id="menu">
-      <a href="#program">Программа</a>
-      <a href="#location">Место</a>
-      <a href="#dresscode">Дресс-код</a>
-      <a href="#details">Пожелания</a>
-      <a href="#rsvp" class="topbar__cta">Анкета</a>
-    </nav>
-    <div class="topbar__progress" id="progress"></div>
-  </header>
-
-  <!-- ===== 1. HERO ===== -->
-  <section class="hero" id="top">
-    <div class="hero__arch" aria-hidden="true"></div>
-    <canvas class="hero__petals" id="petals" aria-hidden="true"></canvas>
-
-    <!-- Olive sprigs in the corners (the same drawing is reused twice) -->
-    <svg width="0" height="0" class="visually-hidden" aria-hidden="true">
+    <div class="light" aria-hidden="true"></div>
+    <button id="glow" aria-pressed="true" aria-label="Свечение"><svg viewBox="0 0 30 30"><path d="M14 1Q14 15 1 16Q14 17 14 30Q15 17 28 16Q15 15 14 1Z"/><path d="M24 1v9M20 5h9"/></svg>Свечение <i></i></button>
+    <a class="scroll" href="#invite">Листайте вниз<svg viewBox="0 0 20 27"><path d="M10 0v25M2 17l8 8 8-8"/></svg></a>
+  </section>
+  <section id="invite">
+    <div class="wrap two letter">
+      <div class="prints">
+        <figure><img src="assets/frame3.webp" alt="Наш портрет на лестнице"></figure>
+        <svg class="heart" viewBox="0 0 146 126" aria-hidden="true"><path d="M74 119C53 104 -18 1 23 7C42 10 61 44 65 60C72 36 125 -5 138 18C154 45 91 107 59 119M72 117C35 75 0 14 19 8"/></svg>
+      </div>
+      <div class="copy">
+        <p class="label">От нас — вам</p>
+        <h2 id="greeting">Дорогие гости!</h2>
+        <p>Мы уже сказали друг другу «да». А теперь хотим отпраздновать это с вами.</p>
+        <p>2 июня встретимся под цветочной аркой, поднимем бокалы и будем праздновать. А на следующий день сменим наряды и соберёмся у костра.</p>
+        <p>Очень ждём вас!</p>
+      </div>
+    </div>
+    <div class="save-dates wrap">
+      <div>
+        <div class="clock"><p>До 2 июня</p><div id="timer" role="timer"></div></div>
+        <p class="time-note">Точное время сообщим позже.</p>
+        <p class="label">Добавить в календарь</p>
+        <div class="links"><a target="_blank" rel="noopener" id="google">Google · 2 июня ↗</a><a target="_blank" rel="noopener" id="google-next">Google · 3 июня ↗</a><a id="ics" download="wedding.ics">iPhone / Outlook · оба дня ↓</a></div>
+      </div>
+      <div class="datecard">
+        <p>Июнь <i>2027</i></p>
+        <div id="calendar" aria-label="Празднуем 2 и 3 июня 2027 года"></div>
+        <a href="#reply-form">Подтвердить присутствие ↗</a>
+      </div>
+    </div>
+  </section>
+  <section id="eyes" aria-label="Наши взгляды и обмен кольцами">
+    <div><img src="assets/frame6.webp" alt="Взгляд Романа"></div>
+    <div><img data-from="eyes" alt="Виолетта надевает кольцо Роману"></div>
+    <div><img data-from="eyes" alt="Взгляд Виолетты"></div>
+  </section>
+  <section id="schedule">
+    <svg width="0" height="0" style="position:absolute" aria-hidden="true">
       <defs>
-        <path id="leaf" d="M0 0C9-11 27-12 40 0C27 12 9 11 0 0Z"/>
-        <g id="sprig">
-          <path d="M100 300C96 240 108 170 98 110S88 30 96 0" fill="none" stroke="#6f7f68" stroke-width="1.2"/>
-          <use href="#leaf" transform="translate(99 262) rotate(-150)"/>
-          <use href="#leaf" transform="translate(100 248) rotate(-35)"/>
-          <use href="#leaf" transform="translate(103 210) rotate(-145)"/>
-          <use href="#leaf" transform="translate(104 196) rotate(-30)"/>
-          <use href="#leaf" transform="translate(103 158) rotate(-150)"/>
-          <use href="#leaf" transform="translate(101 144) rotate(-38)"/>
-          <use href="#leaf" transform="translate(96 106) rotate(-140)"/>
-          <use href="#leaf" transform="translate(94 92) rotate(-40)"/>
-          <use href="#leaf" transform="translate(92 56) rotate(-135)"/>
-          <use href="#leaf" transform="translate(93 42) rotate(-50)"/>
-          <use href="#leaf" transform="translate(96 4) rotate(-95) scale(0.8)"/>
+        <g id="day-rings">
+          <circle cx="17" cy="28" r="12.5"/>
+          <circle cx="31" cy="28" r="12.5"/>
+          <path d="M11 16 7 12l2-4h7l3 3-4 4M7 12l12-1M13 8l-1 4 2 3M29 6v7m-3.5-3.5h7M40 11v5m-2.5-2.5h5"/>
+        </g>
+        <g id="day-flame">
+          <path d="M23 32C8 32 9 19 16 13c-1 4 0 6 2 7 6-5 7-11 5-17 10 6 17 20 9 27-2 2-5 2-9 2Z"/>
+          <path d="M22 32c-5-4 1-7 3-13 0 5 8 8 2 13M8 36l32 8m0-8L8 44M37 8v5m-2.5-2.5h5M9 24l-3-3m33 6 3-3"/>
         </g>
       </defs>
     </svg>
-    <svg class="sprig sprig--left" viewBox="0 0 200 300" aria-hidden="true"><use href="#sprig"/></svg>
-    <svg class="sprig sprig--right" viewBox="0 0 200 300" aria-hidden="true"><use href="#sprig"/></svg>
-
-    <div class="hero__inner">
-      <p class="hero__eyebrow">Приглашение на свадьбу</p>
-      <h1 class="hero__names">
-        <span class="hero__name">Роман</span>
-        <span class="hero__amp">&</span>
-        <span class="hero__name">Виолетта</span>
-      </h1>
-
-      <p class="hero__date" aria-label="2 июня 2027">
-        <span>02</span><i></i><span>06</span><i></i><span>2027</span>
-      </p>
-      <p class="hero__place">Екатеринбург</p>
-
-      <div class="countdown" id="countdown" aria-label="До свадьбы осталось">
-        <div class="countdown__item"><span class="countdown__num" id="cd-days">0</span><small>дней</small></div>
-        <div class="countdown__item"><span class="countdown__num" id="cd-hours">0</span><small>часов</small></div>
-        <div class="countdown__item"><span class="countdown__num" id="cd-minutes">0</span><small>минут</small></div>
-        <div class="countdown__item"><span class="countdown__num" id="cd-seconds">0</span><small>секунд</small></div>
+    <div class="dayhead">
+      <div class="day-switch" role="navigation" aria-label="Дни праздника">
+        <div aria-current="location" class="day-link">
+          <svg viewBox="0 0 48 48" aria-hidden="true"><use href="#day-rings"/></svg>
+          <span>День 1<time datetime="2027-06-02">2 июня · среда</time></span>
+        </div>
+        <a href="#camp" aria-label="День 2, 3 июня. Вечер у костра" class="day-link">
+          <svg viewBox="0 0 48 48" aria-hidden="true"><use href="#day-flame"/></svg>
+          <span>День 2<time datetime="2027-06-03">3 июня · четверг</time></span>
+        </a>
       </div>
-
-      <a href="#rsvp" class="btn">Подтвердить присутствие</a>
+      <h2 aria-label="День 1. Свадебный вечер">Свадебный вечер</h2>
     </div>
+    <figure class="scene feast">
+      <svg class="composition" viewBox="0 0 1672 941" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Роман и Виолетта держатся за руки под цветочной аркой в банкетном зале. Гости за столами с обеих сторон повернулись к молодожёнам.">
+        <defs>
+          <filter id="hall-light" color-interpolation-filters="sRGB">
+            <feGaussianBlur in="SourceGraphic" stdDeviation="1.1" result="blurred"/>
+            <feComposite in="SourceGraphic" in2="blurred" operator="arithmetic" k2="1.48" k3="-.48"/>
+            <feColorMatrix type="matrix" values=".99 .04 .02 0 .04  .04 .89 .02 0 .012  .04 .06 .73 0 0  0 0 0 1 0"/>
+          </filter>
+          <filter id="soft-shadow" x="-50%" y="-200%" width="200%" height="500%"><feGaussianBlur stdDeviation="7"/></filter>
+          <linearGradient id="lace" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="49" y2="-1">
+            <stop stop-color="#666"/><stop offset=".52" stop-color="#777"/><stop offset="1" stop-color="white"/>
+          </linearGradient>
+          <mask id="sheer" maskUnits="userSpaceOnUse" x="0" y="0" width="960" height="1280">
+            <rect width="960" height="1280" fill="white"/>
+            <path fill="#797979" d="M246 830L354 842L325 936L270 938Z"/>
+            <path fill="url(#lace)" transform="translate(313 643)" d="M4 -80L36 -97L30 -54L33 -35L63 -16L26 208L-102 208Z"/>
+          </mask>
+          <clipPath id="trouser"><path d="M483 980L516 980L519 1040L520 1084L524 1091Q510 1106 482 1100Z"/></clipPath>
+          <linearGradient id="lens-tint" x1="0" y1="0" x2=".24" y2="1"><stop stop-color="#281510" stop-opacity=".62"/><stop offset=".42" stop-color="#42262a" stop-opacity=".22"/><stop offset="1" stop-color="#2e1218" stop-opacity=".54"/></linearGradient>
+          <clipPath id="standing-outline">
+            <path clip-rule="evenodd" d="M490.58 488.28C490.07 482 489.5 477.15 493.85 472.8C497.35 469.55 501.15 468.65 505.4 465.55C512.8 460.15 521 454.2 529.2 453.05C534 452.38 538.55 453.1 541.9 455.1C544.43 456.6 546.24 459.25 548.75 460.94C553.2 463.94 558.3 466.45 561.65 471.25C568 480.3 563.82 491.5 560.8 506.8Q561.0 513.2 558.4 517.4Q556.8 521.8 558.0 528.4Q562.4 532.4 564.8 541.0L564.0 543.8L569.2 548.4L614 565Q630 568 632 594Q634 660 625 706L605 733L610 785L606 823L600 827L595 905L597 958L602 993L602 1048L599 1103L596 1118Q597 1137 600 1158Q595 1174 578 1177Q565 1178 563 1161L564 1112L559 1102L561 1049L555 995L543 942L532 864L528 896L525 949Q530 983 529 1009L523 1046L520 1083L524 1090Q514 1101 482 1099L482 1127L474 1142L466 1145L435 1123Q438 1142 462 1159Q449 1164 424 1160L423 1176L418 1180Q382 1182 370 1167L355 1174L311 1170L268 1184L234 1187L202 1183L166 1176L142 1173L122 1175L129 1163L144 1159L148 1144L164 1140L151 1137L175 1127Q180 1109 200 1110L242 1103L269 1097L280 1090Q304 991 323 932L309 926L295 911L284 915L291 849L273 843L256 852L250 847Q285 708 310 618L350.8 552.2Q356.0 538.8 370.2 535.6C376.2 528.6 388.2 529.2 396.2 530.8Q409.8 530.2 413.2 541.6C415.0 546.2 420.2 547.8 423.2 559.6C426.55 562.8 436.85 566.73 436.53 571.36C436.42 573.58 433.95 573.68 432.18 574.98C430.75 576.03 430.82 578.11 431.88 580.1C432.55 581.38 431.05 582.04 431.09 582.77C431.11 583.35 432.5 583.86 432.24 584.97C431.71 587.2 431.18 588.17 432.33 590.77C435.29 597.1 429.38 600.77 423.4 602.4Q414.6 604.0 412.8 610.2L410.0 620.0Q417.6 622.8 419.2 627.8L426.4 630.6L441 656L458.5 592Q461.3 576.8 466.4 570.4C470.0 565.4 494.0 559.0 502.2 554.2L504.0 553.6Q499.2 550.6 499.8 545.2L498.2 542.8Q497.8 541.0 496.8 540.2L494.8 534.4Q493.2 532.2 492.8 527.8Q493.65 526.5 495.5 525.4C490.4 526.1 485.2 524.8 484.12 518.22C483.74 515.91 483.88 514.8 482.41 513.4Q481.95 511.28 483.05 510.96Q485.21 510.35 488.9 510.96C488.19 505.1 489.32 497.45 490.58 488.28Z
+          M452 817L469 815L466 825Q482 948 482 991L482 1058L480 1100L479 1064Q477 978 469 943L458 865Q455 833 452 817Z"/>
+          </clipPath>
+        </defs>
+        <image href="assets/hall-near.webp" width="1672" height="941"/>
+        <g id="ceremony-couple" transform="translate(75.24 20) scale(.91)">
+          <g fill="#391f13" filter="url(#soft-shadow)">
+            <ellipse cx="808" cy="828" rx="253" ry="13" opacity=".45"/>
+            <ellipse cx="932" cy="812" rx="91" ry="16" opacity=".42"/>
+            <ellipse cx="884" cy="800" rx="47" ry="10" opacity=".85"/>
+            <ellipse cx="953" cy="831" rx="29" ry="7" opacity=".86"/>
+            <ellipse cx="705" cy="839" rx="159" ry="8" opacity=".61"/>
+          </g>
+          <g transform="translate(430 -231) scale(.903)">
+            <use href="#wedding-photo" transform="translate(0 38)" clip-path="url(#trouser)"/>
+            <image id="wedding-photo" href="assets/standing.webp" width="960" height="1280" mask="url(#sheer)" clip-path="url(#standing-outline)" filter="url(#hall-light)"/>
+            <path fill="url(#lens-tint)" d="M482.5 511.6Q487 510.95 497 516.9Q496.82 524.06 495.45 525.4C489.85 526.05 485.17 524.49 484.12 518.22Q483.85 514.5 482.5 513.4Z"/>
+          </g>
+        </g>
+      </svg>
+    </figure>
+  </section>
+  <section id="camp">
+    <div class="dayhead">
+      <div class="day-switch" role="navigation" aria-label="Дни праздника">
+        <a href="#schedule" aria-label="День 1, 2 июня. Свадебный вечер" class="day-link">
+          <svg viewBox="0 0 48 48" aria-hidden="true"><use href="#day-rings"/></svg>
+          <span>День 1<time datetime="2027-06-02">2 июня · среда</time></span>
+        </a>
+        <div aria-current="location" class="day-link">
+          <svg viewBox="0 0 48 48" aria-hidden="true"><use href="#day-flame"/></svg>
+          <span>День 2<time datetime="2027-06-03">3 июня · четверг</time></span>
+        </div>
+      </div>
+      <h2 aria-label="День 2. Вечер у костра">Вечер у костра</h2>
+      <div class="afterparty">
+        <p>Будем играть в бильярд, плавать в бассейне и греться в бане и хамаме. А когда стемнеет, сядем поближе к огню и пожарим сосиски.</p>
+        <p>Берите купальник или плавки, тапочки и что-нибудь тёплое для вечера. Дресс-код оставим для первого дня.</p>
+      </div>
+    </div>
+    <figure class="scene fire">
+      <svg class="composition" viewBox="0 0 1672 941" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Виолетта и Роман на скамье у костра. Силуэты друзей, огонь и гирлянды во дворе.">
+        <defs>
+          <filter id="camp-light" color-interpolation-filters="sRGB">
+            <feColorMatrix type="matrix" values="1.12 .04 .02 0 -.06  .02 .86 .02 0 -.056  0 .02 .65 0 -.052  0 0 0 1 0"/>
+          </filter>
+          <filter id="edge"><feGaussianBlur stdDeviation="1.35"/></filter>
+          <filter id="blend-camp"><feGaussianBlur stdDeviation="3"/></filter>
+          <mask id="camp-backdrop" maskUnits="userSpaceOnUse" x="0" y="0" width="1672" height="941">
+            <path fill="white" filter="url(#blend-camp)" d="M677 222L791 161L922 124L991 159L1008 290L998 314L905 300L826 337L754 367L710 342L674 340Z"/>
+          </mask>
+          <linearGradient id="fade-camp" x1="0" y1="0" x2="0" y2="1">
+            <stop offset=".83" stop-color="white"/><stop offset="1" stop-color="black"/>
+          </linearGradient>
+          <mask id="seated-outline" maskUnits="userSpaceOnUse" x="0" y="0" width="1280" height="721">
+            <path fill="url(#fade-camp)" filter="url(#edge)" d="M648 201L656 194Q651 178 649 149L642 154L642 151Q632 146 624 141L629 133L627 132L632 125Q632 118 645 104Q648 90 663 82L665 78L683 62L679 57L690 60L699 57L704 55Q713 46 733 46Q745 44 731 37L751 43L777 43L783 48Q801 52 816 78Q825 88 826 119L830 132L826 157L821 167Q827 194 835 216Q844 244 867 259L879 264L889 261L923 271L962 367L919 423L821 443L727 445L606 506L457 505L357 465L379 374L429 355L438 344L465 334L467 317L462 316L470 312Q452 308 451 292Q463 298 480 286L473 280L482 281L479 273Q492 282 498 271Q501 242 526 218Q539 207 558 199Q584 181 608 180Q633 179 648 201Z"/>
+            <path fill="black" filter="url(#edge)" d="M696 254L697 278L714 283L719 277Z"/>
+          </mask>
+        </defs>
+        <image href="assets/bench-new.webp" width="1672" height="941"/>
+        <image href="assets/camp-background.webp" width="1672" height="941" mask="url(#camp-backdrop)"/>
+        <g transform="translate(437 148) scale(.626)">
+          <image href="assets/seated.webp" width="1280" height="721" mask="url(#seated-outline)" filter="url(#camp-light)"/>
+        </g>
+      </svg>
+    </figure>
+  </section>
+  <section id="location">
+    <figure class="place-photo"><img src="assets/autumn-portrait.webp" alt="Виолетта и Роман в осеннем парке"></figure>
+    <div class="place">
+      <svg class="pin" viewBox="0 0 54 64" aria-hidden="true"><path d="M27 61C22 54 5 36 5 24a22 22 0 1 1 44 0c0 12-17 30-22 37Z"/><path d="M27 36C24 33 15 26 15 21c0-7 8-9 12-3 4-6 12-4 12 3 0 5-9 12-12 15Z"/></svg>
+      <p class="label">Место встречи</p>
+      <h2>Деревня<br>Перебор</h2>
+      <p>Свердловская область, Каменский район,<br>деревня Перебор, улица Советская, дом 1а</p>
+      <a id="map" class="btn" target="_blank" rel="noopener">Открыть в Яндекс Картах ↗</a>
+      <button id="copy-place" type="button" aria-live="polite">Скопировать адрес</button>
+    </div>
+  </section>
+  <section id="dresscode" class="wrap">
+    <div class="atelier">
+      <div class="intro-look">
+        <p class="label">Палитра свадьбы · 2 июня</p>
+        <h2>Дресс-код</h2>
+        <p>Примерьте наши любимые сочетания или соберите своё. Выберите вещь на рисунке или в списке и задайте ей цвет.</p>
+      </div>
+      <div class="dressing">
+        <div class="mirror">
+          <svg id="tailor" viewBox="12 -20 1190 1428" aria-hidden="true">
+            <defs>
+              <image id="cloth" width="1254" height="1254" href="assets/looks.webp"/>
+              <clipPath id="gown"><rect width="610" height="1254"/></clipPath>
+              <clipPath id="pants"><path d="M760 580L830 600L880 554L917 439L958 548L1020 598L1070 581V1248H760Z"/></clipPath>
+              <clipPath id="shirt"><path d="M856 18H978L967 114L916 319L865 110Z"/></clipPath>
+              <clipPath id="coat"><path clip-rule="evenodd" d="M645 4H1180V606L1071 586Q1055 599 1000 606Q944 620 918 443Q896 625 836 608Q790 606 766 594H645ZM860 11H974L968 108L917 319L865 110Z"/></clipPath>
+              <linearGradient id="silk">
+                <stop stop-color="#20120c" stop-opacity=".38"/><stop offset=".16" stop-color="white" stop-opacity=".3"/>
+                <stop offset=".38" stop-color="#28170b" stop-opacity=".2"/><stop offset=".61" stop-color="white" stop-opacity=".44"/>
+                <stop offset=".81" stop-color="white" stop-opacity="0"/><stop offset="1" stop-color="#24170d" stop-opacity=".42"/>
+              </linearGradient>
+              <linearGradient id="drape" x1="0" y1="0" x2=".12" y2="1">
+                <stop stop-color="#fff" stop-opacity=".45"/><stop offset=".32" stop-color="#492709" stop-opacity=".19"/>
+                <stop offset=".45" stop-color="#fff" stop-opacity=".38"/><stop offset=".75" stop-color="#401800" stop-opacity=".18"/>
+                <stop offset=".88" stop-color="#fff" stop-opacity=".24"/><stop offset="1" stop-color="#200b04" stop-opacity=".34"/>
+              </linearGradient>
+              <g id="oxford">
+                <path fill="#37211a" d="M78 1300L74 1358Q38 1379 6 1372Q-69 1390 -110 1374L-111 1345Z"/>
+                <path id="upper" d="M-13 1273Q28 1283 74 1277L78 1343Q-5 1369 -91 1364Q-144 1350 -86 1323Q-26 1305 -13 1273Z"/>
+                <use href="#upper" fill="url(#drape)"/>
+                <path d="M-15 1288L23 1309M-25 1296L12 1317M-36 1304L0 1325" stroke="#301f16" stroke-width="5"/>
+              </g>
+              <g id="pump">
+                <path id="heel" d="M-67 1310C8 1346 25 1267 58 1267Q80 1279 72 1305L67 1360H58L54 1310Q33 1302 -16 1350Q-65 1386 -139 1355Q-98 1340 -67 1310"/>
+                <use href="#heel" fill="url(#drape)"/>
+                <path d="M-69 1312Q-16 1321 26 1295Q-9 1333 -44 1327Z" fill="#d3b286"/>
+              </g>
+            </defs>
+            <g data-item="4"><use href="#pump" x="237"/><use href="#pump" transform="translate(428) scale(-1 1)"/></g>
+            <g data-item="0" clip-path="url(#gown)"><use href="#cloth" style="pointer-events:none"/><path d="M247 81L345 174L434 81L448 194L427 307L480 467L472 711L573 1197L351 1230L102 1196L215 672L206 459L258 307L227 177Z" fill="transparent"/></g>
+            <g data-item="1">
+              <path id="wrapsilk" d="M207 48Q236 4 272 23C191 96 244 172 339 177C453 170 488 84 410 22Q449 9 477 51C526 117 551 225 564 341Q518 373 461 337L452 210Q376 283 229 214L203 349Q160 370 113 339Q142 139 207 48Z"/>
+              <use href="#wrapsilk" fill="url(#silk)" opacity=".85"/>
+              <path fill="url(#drape)" d="M202 55C158 260 552 238 478 58Q513 223 443 229Q288 300 198 189Z"/>
+              <path fill="#fff" opacity=".38" d="M134 331Q184 146 190 152L148 329ZM518 323L497 159L544 320Z"/>
+            </g>
+            <g data-item="2" transform="translate(421 323) rotate(14)">
+              <path id="bow" d="M-166 24Q-125 11 9 -13L13 12Q-124 35 -166 24M0 0Q-34 88 -18 227L-48 204L-71 224Q-71 86 0 0M0 0Q40 120 66 184L82 147L102 164Q96 80 0 0M0 0Q-98 -67 -91 -32L-86 24Q-80 39 0 0Q82 43 88 12L81 -44Q76 -57 0 0"/>
+              <use href="#bow" fill="url(#silk)"/><rect x="-16" y="-22" width="33" height="43" rx="10"/><rect x="-16" y="-22" width="33" height="43" rx="10" fill="url(#silk)"/>
+            </g>
+            <g data-item="3">
+              <path id="scarf" d="M233 24Q322 96 445 21L430 75Q330 142 229 70ZM429 35Q542 163 507 521L450 478Q490 196 401 77ZM399 66C514 161 485 273 560 360L533 411Q470 378 399 66"/>
+              <use href="#scarf" fill="url(#silk)"/>
+            </g>
+            <g data-item="5" transform="translate(85 595) rotate(-16)">
+              <path stroke="#ac8145" stroke-width="5" fill="none" d="M0 16Q-1 -102 76 -196Q142 -123 186 5"/>
+              <rect width="203" height="116" rx="16"/><rect width="203" height="116" rx="16" fill="url(#drape)"/>
+              <path d="M0 12L98 73L203 12" fill="none" stroke="#be9859" stroke-width="5"/><circle cx="99" cy="63" r="11" fill="#fae1aa" stroke="#926834" stroke-width="3"/>
+            </g>
+            <g data-item="11">
+              <path id="socks" d="M795 1199H871V1306H795ZM962 1199H1035V1306H962Z"/><use href="#socks" fill="url(#silk)"/>
+            </g>
+            <g data-item="10"><use href="#oxford" x="807"/><use href="#oxford" transform="translate(1026) scale(-1 1)"/></g>
+            <g data-item="7" clip-path="url(#pants)"><use href="#cloth"/></g>
+            <g data-item="8" clip-path="url(#shirt)"><use href="#cloth"/></g>
+            <g data-item="9"><path id="necktie" d="M891 103Q916 96 945 103L933 144H903ZM903 144H933L949 310L916 346L888 310Z"/><use href="#necktie" fill="url(#silk)"/></g>
+            <g data-item="6" clip-path="url(#coat)"><use href="#cloth"/></g>
+          </svg>
+        </div>
+        <div class="combo">
+          <div><span id="variant"></span><h3 id="pair-name" aria-live="polite"></h3></div>
+          <button id="back-look" aria-label="Отменить изменение" title="Отменить изменение">↶</button>
+          <button id="next-look" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 4v6h-6m6-1a8.5 8.5 0 1 0 0 6"/></svg>Обновить</button>
+        </div>
+      </div>
+      <div class="fitting">
+        <div class="looks" role="group" aria-label="Чей образ меняем">
+          <button data-look="0" aria-pressed="true">Для неё</button><button data-look="1" aria-pressed="false">Для него</button>
+        </div>
+        <div id="pieces" role="group" aria-label="Предмет одежды"></div>
+        <div class="shade"><span id="choice" aria-live="polite"></span><label id="optional"><input type="checkbox" id="wear"> Надеть</label></div>
+        <div id="tones" role="group" aria-label="Оттенок вещи"></div>
+        <p class="accent"><strong>Бургунди — для одной детали.</strong> Выберите аксессуар, и бордовый акцент перейдёт на него. Для основных вещей оставим пастель.</p>
+      </div>
+    </div>
+    <div class="advice">
+    <details><summary>Для неё</summary><p>К лёгкому платью подойдут золото, жемчуг или янтарь. Для прогулки по траве и гравию удобнее устойчивый каблук или танкетка. На вечер захватите шаль или тонкий жакет и сменную обувь для танцев.</p><p>Если выбираете бургунди, это могут быть серьги, пояс, маникюр, помада, босоножки или клатч.</p></details>
+    <details><summary>Для него</summary><p>Подойдёт льняной костюм песочного, оливкового, карамельного или серо-бежевого оттенка, светлая однотонная рубашка и коричневые лоферы или дерби. Можно добавить жилет или подтяжки в тон костюму.</p><p>Бургундным акцентом может стать галстук, бабочка, платок, ремень или носки.</p></details>
+    <details><summary>Что лучше оставить для другого случая</summary><p>Белое платье в пол оставим невесте. Просим избегать полностью чёрных образов и строгих чёрных костюмов с белой рубашкой. Чёрные туфли или сумка вполне уместны.</p><p>Яркие насыщенные цвета, неон, контрастные принты, пайетки, холодный серебряный блеск, джинсы и спортивную обувь лучше оставить для другого случая.</p></details>
 
-    <a href="#invite" class="scroll-hint" aria-label="Листать вниз"><span></span></a>
+    </div>
+  </section>
+  <section id="details">
+    <div class="wrap two">
+      <div>
+        <p class="label">Ещё несколько слов</p><h2>Пожелания</h2>
+        <h3>Подарки</h3><p>Мы будем рады вкладу в семейный бюджет. Для такого подарка хватит одного конверта.</p>
+        <h3>Вместо цветов</h3><p>Если хочется нас удивить, подготовьте смешную сценку, песню или танец. А можно объединиться с друзьями и устроить целое шоу!</p>
+        <h3>Фотографии</h3><p>Снимайте друг друга, нас и всё, что захочется запомнить. После праздника соберём ваши кадры в общий альбом.</p>
+      </div>
+      <div class="together" aria-label="Поцелуй">
+        <svg aria-hidden="true" viewBox="0 0 500 500"><path d="M246 478C190 428 -58 169 36 70C97 5 207 118 251 202C287 57 437 0 472 94C517 220 304 412 218 475M248 467C188 408 -65 157 51 59"/></svg>
+        <img src="assets/carry-new.webp" alt="Роман держит Виолетту на руках">
+      </div>
+    </div>
+  </section>
+  <section id="rsvp">
+    <figure class="rings"><img src="assets/frame2.webp" alt="Роман и Виолетта показывают обручальные кольца"></figure>
+    <div class="tapers right" aria-hidden="true"><i></i><i></i></div>
+    <div class="wrap" id="reply-form">
+      <p class="label">Ждём ваш ответ</p>
+      <h2>Анкета гостя</h2>
+      <p>Пожалуйста, ответьте до 1 мая 2027 года.</p>
+      <form id="form" method="post">
+        <label>Фамилия, Имя, Отчество<input name="name" autocomplete="name" placeholder="Геллер Виолетта Максимовна" required pattern=".*\S.*" maxlength="200"></label>
+        <fieldset><legend>Сможете ли вы прийти?</legend>
+          <label><input type="radio" name="attend" value="yes" required><span>Да, с удовольствием!</span></label>
+          <label class="decline"><input type="radio" name="attend" value="no"><span><i aria-hidden="true">🥺</i> К сожалению, не смогу</span></label>
+        </fieldset>
+        <fieldset id="attending" disabled hidden>
+          <fieldset><legend>Когда вас ждать?</legend>
+            <label><input type="radio" name="days" value="both" required><span>Оба дня</span></label>
+            <label><input type="radio" name="days" value="ceremony"><span>Только 2 июня</span></label>
+            <label><input type="radio" name="days" value="camp"><span>Только 3 июня</span></label>
+          </fieldset>
+          <fieldset id="company"><legend>Как вы придёте?</legend>
+            <label><input type="radio" name="company" value="solo" required><span>Приду один / одна</span></label>
+            <label><input type="radio" name="company" value="pair"><span>Придём вдвоём</span></label>
+            <label><input type="radio" name="company" value="group"><span>Нас будет больше</span></label>
+          </fieldset>
+          <fieldset id="companion" hidden disabled>
+            <legend>Кто придёт с вами?</legend>
+            <small id="guest-hint">Укажите фамилию, имя и отчество каждого спутника. Для ребёнка достаточно имени.</small>
+            <div id="guests"></div>
+            <template id="guest-template">
+              <fieldset class="guest-row">
+                <div class="guest-head">
+                  <label class="guest-title"></label>
+                  <label class="child-toggle"><input type="checkbox" value="yes"><span>Ребёнок</span></label>
+                  <button type="button" class="remove-guest">Убрать</button>
+                </div>
+                <input type="text" name="companion" required autocomplete="off" maxlength="160" pattern=".*\S.*" aria-describedby="guest-hint">
+              </fieldset>
+            </template>
+            <button type="button" id="add-guest" aria-controls="guests"><b aria-hidden="true">+</b>Добавить спутника</button>
+            <output id="guest-count" aria-live="polite"></output>
+          </fieldset>
+          <fieldset id="drinks"><legend>Что предпочитаете из напитков?</legend>
+            <small>Можно выбрать несколько вариантов.</small>
+          </fieldset>
+        </fieldset>
+        <label>Комментарий <small id="commentTip">Расскажите об аллергиях, особенностях питания или продуктах, которых стоит избегать. Здесь же можно оставить пожелания для вас обоих или предложить песню для танцев.</small>
+        <textarea name="comment" aria-describedby="commentTip" placeholder="Например, я не ем рыбу, а у моего спутника аллергия на орехи." rows="4" maxlength="1000"></textarea></label>
+        <button class="btn" type="submit" disabled>Отправить ответ</button>
+        <small>Ваш ответ получат Роман и Виолетта. Мы сохраним его в Google Таблицах для подготовки праздника.</small>
+        <small id="send-error" role="alert" hidden></small>
+        <noscript>Чтобы отправить анкету, включите JavaScript в браузере.</noscript>
+      </form>
+      <div id="thanks" hidden tabindex="-1"><h3>Спасибо, ответ получен!</h3><p></p><a class="btn" href="#top">К началу приглашения</a></div>
+    </div>
   </section>
 
-  <main>
-
-    <!-- ===== 2. INVITATION ===== -->
-    <section class="section" id="invite">
-      <div class="invite reveal">
-        <span class="invite__quote" aria-hidden="true">“</span>
-        <!-- The title can be personalised via ?guest=... in the URL (see js/main.js) -->
-        <h2 class="invite__title" id="invite-title">Дорогие гости!</h2>
-        <p class="invite__text">
-          Совсем скоро состоится самый важный день в нашей жизни, и мы очень хотим
-          провести его в кругу самых близких людей. Будем счастливы видеть вас
-          на нашей свадьбе!
-        </p>
-
-        <p class="eyebrow">Сохраните дату</p>
-        <div class="calendar">
-          <a class="btn btn--outline" id="calendar-google" href="#" target="_blank" rel="noopener">Google Календарь</a>
-          <button class="btn btn--outline" id="calendar-ics" type="button">iPhone / Outlook</button>
-        </div>
-      </div>
-    </section>
-
-    <!-- ===== 3. SCHEDULE ===== -->
-    <section class="section section--tinted" id="program">
-      <header class="section__head reveal">
-        <p class="eyebrow">2 июня</p>
-        <h2 class="section__title">Программа дня</h2>
-      </header>
-
-      <!-- TODO: confirm times and events -->
-      <div class="timeline" id="timeline">
-        <div class="timeline__track" aria-hidden="true"><div class="timeline__fill" id="timeline-fill"></div></div>
-        <ol class="timeline__list">
-          <li class="timeline__item reveal">
-            <div class="timeline__dot" aria-hidden="true">
-              <svg viewBox="0 0 24 24"><path d="M7 3h4l-.5 6a1.5 1.5 0 0 1-3 0zM9 10.5V20M6.5 20h5M13 3h4l-.5 6a1.5 1.5 0 0 1-3 0zM15 10.5V20M12.5 20h5"/></svg>
-            </div>
-            <div class="timeline__card">
-              <time>15:00</time>
-              <h3>Сбор гостей</h3>
-              <p>Welcome-зона, лёгкие закуски и знакомство</p>
-            </div>
-          </li>
-          <li class="timeline__item reveal">
-            <div class="timeline__dot" aria-hidden="true">
-              <svg viewBox="0 0 24 24"><circle cx="9" cy="14" r="5"/><circle cx="15" cy="14" r="5"/><path d="M13 5l2-2 2 2-2 2z"/></svg>
-            </div>
-            <div class="timeline__card">
-              <time>15:30</time>
-              <h3>Церемония</h3>
-              <p>Самый трогательный момент дня</p>
-            </div>
-          </li>
-          <li class="timeline__item reveal">
-            <div class="timeline__dot" aria-hidden="true">
-              <svg viewBox="0 0 24 24"><path d="M4 8h3l2-2.5h6L17 8h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>
-            </div>
-            <div class="timeline__card">
-              <time>16:30</time>
-              <h3>Фуршет и фотосессия</h3>
-              <p>Время для общих фото и поздравлений</p>
-            </div>
-          </li>
-          <li class="timeline__item reveal">
-            <div class="timeline__dot" aria-hidden="true">
-              <svg viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg>
-            </div>
-            <div class="timeline__card">
-              <time>17:30</time>
-              <h3>Праздничный ужин</h3>
-              <p>Тосты, танцы и много радости</p>
-            </div>
-          </li>
-          <li class="timeline__item reveal">
-            <div class="timeline__dot" aria-hidden="true">
-              <svg viewBox="0 0 24 24"><path d="M19 14.5A8 8 0 1 1 9.5 5a6.5 6.5 0 0 0 9.5 9.5z"/></svg>
-            </div>
-            <div class="timeline__card">
-              <time>23:00</time>
-              <h3>Завершение вечера</h3>
-              <p>Обнимаемся и прощаемся до новых встреч</p>
-            </div>
-          </li>
-        </ol>
-      </div>
-    </section>
-
-    <!-- ===== 4. VENUE ===== -->
-    <section class="section" id="location">
-      <header class="section__head reveal">
-        <p class="eyebrow">Где</p>
-        <h2 class="section__title">Место проведения</h2>
-      </header>
-
-      <div class="venue reveal">
-        <div class="venue__pin" aria-hidden="true">
-          <svg viewBox="0 0 24 24"><path d="M12 21s-6.5-6-6.5-11a6.5 6.5 0 0 1 13 0c0 5-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.3"/></svg>
-        </div>
-        <!-- TODO: venue name and address once booked -->
-        <p class="venue__name">Екатеринбург</p>
-        <p class="venue__text">Площадка уточняется — мы сообщим адрес совсем скоро</p>
-        <!-- TODO: uncomment once the venue is known and paste a map link
-             (Yandex Maps → Share → Copy link)
-        <a class="btn btn--outline" href="MAP_LINK" target="_blank" rel="noopener">Открыть на карте</a>
-        -->
-      </div>
-    </section>
-
-    <!-- ===== 5. DRESS CODE ===== -->
-    <section class="section section--tinted" id="dresscode">
-      <header class="section__head reveal">
-        <p class="eyebrow">Что надеть</p>
-        <h2 class="section__title">Дресс-код</h2>
-      </header>
-      <p class="section__lead reveal">
-        Будем рады, если вы поддержите цветовую гамму нашего праздника
-      </p>
-
-      <!-- TODO: confirm palette (each colour is set via style="--c: ...").
-           Clicking a swatch tints the section background (see js/main.js). -->
-      <ul class="palette reveal">
-        <li><button class="palette__item" type="button" style="--c: #f3ede4" aria-pressed="false"><span class="palette__swatch"></span><span class="palette__name">Молочный</span></button></li>
-        <li><button class="palette__item" type="button" style="--c: #d9c7b0" aria-pressed="false"><span class="palette__swatch"></span><span class="palette__name">Бежевый</span></button></li>
-        <li><button class="palette__item" type="button" style="--c: #a8b5a0" aria-pressed="false"><span class="palette__swatch"></span><span class="palette__name">Шалфей</span></button></li>
-        <li><button class="palette__item" type="button" style="--c: #6f7f68" aria-pressed="false"><span class="palette__swatch"></span><span class="palette__name">Оливковый</span></button></li>
-        <li><button class="palette__item" type="button" style="--c: #c9a27e" aria-pressed="false"><span class="palette__swatch"></span><span class="palette__name">Карамель</span></button></li>
-      </ul>
-      <p class="palette__caption reveal" id="palette-caption" aria-live="polite">Нажмите на цвет, чтобы примерить</p>
-    </section>
-
-    <!-- ===== 6. NOTES FOR GUESTS ===== -->
-    <section class="section" id="details">
-      <header class="section__head reveal">
-        <p class="eyebrow">Детали</p>
-        <h2 class="section__title">Пожелания</h2>
-      </header>
-
-      <!-- Flip cards: tap/click to turn over (see js/main.js) -->
-      <div class="cards">
-        <div class="flip reveal">
-          <button class="flip__inner" type="button" aria-pressed="false">
-            <span class="flip__face flip__front">
-              <span class="card__icon" aria-hidden="true">
-                <svg viewBox="0 0 24 24"><path d="M3 7h18v5H3zM5 12v8h14v-8M12 7v13M12 7c-2-4-6-4-6-1.5S9 7 12 7zm0 0c2-4 6-4 6-1.5S15 7 12 7z"/></svg>
-              </span>
-              <span class="flip__title">Подарки</span>
-              <span class="flip__hint" aria-hidden="true">Нажмите, чтобы узнать</span>
-            </span>
-            <span class="flip__face flip__back">
-              <span class="flip__title">Подарки</span>
-              <span class="flip__text">Мы будем благодарны за вклад в бюджет нашей молодой семьи в конверте.</span>
-            </span>
-          </button>
-        </div>
-        <div class="flip reveal">
-          <button class="flip__inner" type="button" aria-pressed="false">
-            <span class="flip__face flip__front">
-              <span class="card__icon" aria-hidden="true">
-                <svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="3"/><path d="M12 5a3 3 0 0 1 3-3 3 3 0 0 1 0 6M12 5a3 3 0 0 0-3-3 3 3 0 0 0 0 6M12 11v10M12 16c-3 0-5-2-5-4 3 0 5 2 5 4zm0 2c3 0 5-2 5-4-3 0-5 2-5 4z"/></svg>
-              </span>
-              <span class="flip__title">Цветы</span>
-              <span class="flip__hint" aria-hidden="true">Нажмите, чтобы узнать</span>
-            </span>
-            <span class="flip__face flip__back">
-              <span class="flip__title">Цветы</span>
-              <span class="flip__text">Пожалуйста, не дарите нам цветы — вместо них можно подарить бутылочку любимого вина.</span>
-            </span>
-          </button>
-        </div>
-        <div class="flip reveal">
-          <button class="flip__inner" type="button" aria-pressed="false">
-            <span class="flip__face flip__front">
-              <span class="card__icon" aria-hidden="true">
-                <svg viewBox="0 0 24 24"><path d="M4 8h3l2-2.5h6L17 8h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>
-              </span>
-              <span class="flip__title">Фото</span>
-              <span class="flip__hint" aria-hidden="true">Нажмите, чтобы узнать</span>
-            </span>
-            <span class="flip__face flip__back">
-              <span class="flip__title">Фото</span>
-              <span class="flip__text">Делитесь кадрами со свадьбы — мы соберём их в общий альбом.</span>
-            </span>
-          </button>
-        </div>
-      </div>
-    </section>
-
-    <!-- ===== 7. RSVP ===== -->
-    <section class="section section--dark" id="rsvp">
-      <header class="section__head reveal">
-        <p class="eyebrow">Ждём ваш ответ</p>
-        <h2 class="section__title">Анкета гостя</h2>
-      </header>
-      <!-- TODO: confirm RSVP deadline -->
-      <p class="section__lead reveal">Пожалуйста, подтвердите своё присутствие до 1 мая 2027</p>
-
-      <div class="rsvp reveal">
-        <!-- Option values are in English: they end up in the responses spreadsheet -->
-        <form class="form" id="rsvp-form">
-          <label class="form__field">
-            <span class="form__label">Ваше имя и фамилия</span>
-            <input type="text" name="name" required maxlength="200" autocomplete="name" placeholder="Иван Иванов">
-          </label>
-
-          <fieldset class="form__field">
-            <legend class="form__label">Сможете ли вы прийти?</legend>
-            <div class="chips">
-              <label class="chip"><input type="radio" name="attend" value="yes" required><span>Да, с удовольствием!</span></label>
-              <label class="chip"><input type="radio" name="attend" value="no"><span>К сожалению, не смогу</span></label>
-            </div>
-          </fieldset>
-
-          <!-- Hidden when the guest answers "no" -->
-          <div class="form__details" id="attend-details">
-            <div class="form__field">
-              <span class="form__label" id="guests-label">Сколько вас будет?</span>
-              <div class="stepper" role="group" aria-labelledby="guests-label">
-                <button type="button" class="stepper__btn" data-step="-1" aria-label="Меньше">−</button>
-                <output class="stepper__value" id="guests-value" aria-live="polite">1</output>
-                <button type="button" class="stepper__btn" data-step="1" aria-label="Больше">+</button>
-                <span class="stepper__unit" id="guests-unit">человек</span>
-              </div>
-              <input type="hidden" name="guests" id="guests" value="1">
-            </div>
-
-            <fieldset class="form__field">
-              <legend class="form__label">Что предпочитаете из напитков?</legend>
-              <div class="chips">
-                <label class="chip"><input type="checkbox" name="drinks" value="White wine"><span>Белое вино</span></label>
-                <label class="chip"><input type="checkbox" name="drinks" value="Red wine"><span>Красное вино</span></label>
-                <label class="chip"><input type="checkbox" name="drinks" value="Champagne"><span>Шампанское</span></label>
-                <label class="chip"><input type="checkbox" name="drinks" value="Spirits"><span>Крепкие напитки</span></label>
-                <label class="chip"><input type="checkbox" name="drinks" value="Non-alcoholic"><span>Безалкогольные</span></label>
-              </div>
-            </fieldset>
-          </div>
-
-          <label class="form__field">
-            <span class="form__label">Комментарий (аллергии, пожелания)</span>
-            <textarea name="comment" rows="3" maxlength="1000"></textarea>
-          </label>
-
-          <p class="form__error" id="rsvp-error" role="alert" hidden></p>
-          <button type="submit" class="btn btn--block" id="rsvp-submit">Отправить</button>
-        </form>
-
-        <div class="form__thanks" id="rsvp-thanks" hidden>
-          <svg class="form__thanks-heart" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg>
-          <p class="form__thanks-title">Спасибо!</p>
-          <p id="rsvp-thanks-text">Ваш ответ получен. До встречи на празднике!</p>
-        </div>
-      </div>
-    </section>
-
-    <!-- ===== 8. CONTACTS ===== -->
-    <section class="section" id="contacts">
-      <header class="section__head reveal">
-        <p class="eyebrow">Контакты</p>
-        <h2 class="section__title">Остались вопросы?</h2>
-      </header>
-      <div class="contacts reveal">
-        <p class="section__lead">Звоните или пишите нашему организатору</p>
-        <!-- TODO: organiser name and phone -->
-        <p class="contacts__name">Имя Организатора</p>
-        <a class="contacts__phone" href="tel:+70000000000">+7 (000) 000-00-00</a>
-      </div>
-    </section>
-
-  </main>
-
-  <footer class="footer">
-    <p class="footer__script">До встречи!</p>
-    <p class="footer__names">Роман & Виолетта</p>
-    <p class="footer__date">02 · 06 · 2027</p>
-  </footer>
-
-  <a href="#top" class="to-top" id="to-top" aria-label="Наверх">
-    <svg viewBox="0 0 24 24"><path d="M6 15l6-6 6 6"/></svg>
-  </a>
-
-  <script src="js/effects.js" defer></script>
-  <script src="js/intro.js" defer></script>
-  <script src="js/main.js" defer></script>
-</body>
-</html>
+</main>
+<footer>
+  <p class="label">С любовью</p>
+  <a href="#top">Роман <i>&amp;</i> Виолетта</a>
+  <p class="label">2–3 июня 2027</p>
+</footer>
+<a id="lamp" href="#reply-form" aria-label="Перейти к анкете гостя">
+  <svg viewBox="0 0 98 126" aria-hidden="true">
+    <defs>
+      <linearGradient id="gold"><stop stop-color="#673410"/><stop offset=".18" stop-color="#e1a44f"/><stop offset=".33" stop-color="#fff4bc"/><stop offset=".52" stop-color="#db9d57"/><stop offset=".76" stop-color="#774019"/><stop offset="1" stop-color="#f0c787"/></linearGradient>
+      <linearGradient id="wax"><stop stop-color="#b9854f"/><stop offset=".44" stop-color="#fff9d6"/><stop offset="1" stop-color="#ecc58a"/></linearGradient>
+      <linearGradient id="fire" x2="0" y2="1"><stop stop-color="#ffa539"/><stop offset=".62" stop-color="#fffdd9"/><stop offset="1" stop-color="#ffbc4c"/></linearGradient>
+      <g id="stick">
+        <path d="M0 0v-6" stroke="#4d210d" stroke-width="1.6"/>
+        <rect x="-4.5" y="-1" width="9" height="31" rx="2" fill="url(#wax)"/>
+        <path d="M-10 26H10L7 29Q8 37 0 39Q-8 37 -7 29Z" fill="url(#gold)"/>
+      </g>
+      <path id="flame" d="M0 -3C-9 -4 -3 -13 0 -23C0 -17 11 -5 0 -3Z" fill="url(#fire)"/>
+    </defs>
+    <g stroke="none">
+      <path d="M14 76C14 104 43 72 49 98C55 72 84 104 84 76" fill="none" stroke="#d4a15a" stroke-width="4"/>
+      <path d="M42 60H56Q48 74 55 83Q57 88 52 92V102Q53 111 64 113L68 119H30L34 113Q45 111 46 102V92Q41 88 43 83Q50 74 42 60" fill="url(#gold)"/>
+      <ellipse cx="49" cy="118" rx="22" ry="4" fill="url(#gold)"/>
+      <use href="#stick" x="14" y="42"/><use href="#stick" x="49" y="25"/><use href="#stick" x="84" y="42"/>
+      <g transform="translate(14 42)"><use class="flame" href="#flame"/></g>
+      <g transform="translate(49 25)"><use class="flame" href="#flame"/></g>
+      <g transform="translate(84 42)"><use class="flame" href="#flame"/></g>
+    </g>
+  </svg>
+  <span>Анкета</span>
+</a>
+<div id="cursor-glow" aria-hidden="true"></div>
+<script src="js/main.js?v=2"></script>
+<script src="js/glow.js"></script>
+<script src="js/june.js"></script>
+<script src="js/atelier.js"></script>
+</body></html>
