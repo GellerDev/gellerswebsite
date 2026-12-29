@@ -30,7 +30,7 @@ const flavourMarks={
   'Лимонад':'🍋 🌿 🍐 🌲 🍓 🫚 🍬 🍨 🔴 🍃 🥤',
   'Сок':'🍎 🍊 🍒 🍍 🥭 🍅',
   'Вода':'💧 🫧 🌊',
-  'Чай':'🍂 🍃 🍊 🌼 🥛 🌿 🌱 🫐 ☀️ 🍋'
+  'Чай':'🍂 🍃 🍊 🌼 🥛 🌿 🌱 🫐 ☀️'
 };
 const paths=['bloom','spin','rise','fan','sway','pair','bubbles','orbit'];
 const marks=new WeakMap();
