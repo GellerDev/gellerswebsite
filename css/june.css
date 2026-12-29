@@ -76,6 +76,8 @@ figure{margin:0}
 #form #drinks label span:hover{background:color-mix(in srgb,var(--drink) 30%,#fffaf2)}
 #form #drinks input:checked+span{background:color-mix(in srgb,var(--drink) 53%,#fffbf7);border-color:color-mix(in srgb,var(--drink) 60%,#382321);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--drink) 60%,#382321)}
 #form #drinks input:checked+span:after{content:'✓';font-weight:600}
+.drink-heading{display:flex;align-items:center;gap:12px;margin:18px 0 5px;font:600 14px/1.4 var(--body);color:var(--wine)}
+.drink-heading:after{content:'';height:1px;flex:1;background:var(--line)}
 .drink-choice{display:inline-block;position:relative;margin:4px 5px 4px 0}
 .drink-choice>button{
   display:inline-flex;gap:7px;align-items:center;position:relative;
